@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  
+  <meta charset="UTF-8">
+  <title>نظام دار مشكاة الأكاديمي</title>
+  <style>
+    :root { --blue:#008ccf; --green:#b2d235; --bg:#f4f7f6; --text:#333; --muted:#777; --line:#e3e8ea; }
+    * { box-sizing: border-box; }
+    body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: var(--bg); color: var(--text); margin: 0; }
+    .header { background: #fff; border-bottom: 5px solid var(--green); padding: 12px 24px; display: flex; align-items: center; gap: 16px; box-shadow: 0 2px 5px rgba(0,0,0,.08); flex-wrap: wrap; }
+    .logo-img { height: 70px; width: auto; cursor: pointer; }
+    .nav-title { margin-right: auto; font-size: 18px; color: var(--blue); font-weight: bold; }
+    .container { padding: 28px 16px 60px; max-width: 1100px; margin: auto; }
+    .welcome-text { text-align: center; margin-bottom: 26px; }
+    .welcome-text h2 { margin: 0 0 6px; }
+    .welcome-text p { color: var(--muted); margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+    .card { background: #fff; padding: 22px 18px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,.05); text-align: center; border-top: 4px solid var(--blue); transition: .25s; cursor: pointer; }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 8px 18px rgba(0,0,0,.1); }
+    .card .ic { font-size: 34px; }
+    .card h3 { margin: 8px 0 6px; font-size: 20px; }
+    .card p { color: var(--muted); font-size: 14px; margin: 0 0 10px; min-height: 38px; }
+    .card .count { font-size: 13px; color: var(--muted); }
+    .btn { background: var(--blue); color: #fff; padding: 10px 22px; border: none; border-radius: 8px; font-size: 15px; cursor: pointer; font-weight: bold; font-family: inherit; }
+    .btn:hover { filter: brightness(.93); }
+    .btn:disabled { opacity: .6; cursor: default; }
+    .btn.gray { background: #7f8c8d; }
+    .btn.green { background: #8fb22a; }
+    .btn.small { padding: 6px 12px; font-size: 13px; }
+    .panel { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,.05); }
+    .bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+    .bar h2 { margin: 0; font-size: 22px; }
+    .back { background: none; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer; font-family: inherit; color: var(--muted); }
+    .tabs { display: flex; gap: 6px; margin-right: auto; }
+    .tab { padding: 8px 16px; border-radius: 8px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-family: inherit; font-weight: bold; color: var(--muted); }
+    .tab.on { color: #fff; border-color: transparent; }
+    .fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .fgrid .wide { grid-column: 1 / -1; }
+    label { display: block; margin-bottom: 6px; font-weight: bold; font-size: 14px; }
+    label .req { color: #e74c3c; }
+    input, select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 8px; font-family: inherit; font-size: 15px; background: #fff; }
+    input:focus, select:focus, textarea:focus { outline: 2px solid var(--blue); border-color: transparent; }
+    .actions { margin-top: 20px; display: flex; gap: 10px; }
+    .search { max-width: 280px; }
+    .tbl-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { color: #fff; padding: 10px; text-align: right; white-space: nowrap; position: sticky; top: 0; }
+    td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; max-width: 280px; white-space: pre-wrap; }
+    tr:hover td { background: #fafcfc; }
+    .pill { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+    .open { background: #fdecea; color: #c0392b; }
+    .closed { background: #eafaf1; color: #1e8449; }
+    .empty { text-align: center; color: var(--muted); padding: 30px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+    .stat { background: var(--bg); border-radius: 10px; padding: 14px; text-align: center; }
+    .stat b { display: block; font-size: 28px; }
+    .stat span { font-size: 13px; color: var(--muted); }
+    #toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #2d3436; color: #fff; padding: 12px 22px; border-radius: 10px; display: none; z-index: 99; font-weight: bold; }
+    .loading { text-align: center; padding: 40px; color: var(--muted); }
+    #reportFrame { width: 100%; height: 600px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+    .userbox { display: none; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; }
+    .userbox .who { font-weight: bold; }
+    .userbox .role { background: #eef7fc; color: var(--blue); padding: 2px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; }
+    .linkbtn { background: none; border: none; color: var(--muted); cursor: pointer; font-family: inherit; font-size: 13px; text-decoration: underline; padding: 2px 4px; }
+    .auth { max-width: 420px; margin: 30px auto; }
+    .auth h2 { margin: 0 0 6px; color: var(--blue); }
+    .auth p { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+    .auth .fld { margin-bottom: 14px; }
+    .auth .btn { width: 100%; padding: 12px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .off td { color: #aaa; }
+    .rowact { white-space: nowrap; }
+    .rowact .btn { margin: 2px 0; display: block; width: 100%; }
+    td.log { min-width: 220px; font-size: 12.5px; color: #555; }
+    .note { background: var(--bg); border-radius: 10px; padding: 14px; margin-bottom: 16px; }
+    .note b { display: block; margin-bottom: 6px; }
+    .history { white-space: pre-wrap; font-size: 13px; color: #555; background: #fafcfc; border: 1px solid var(--line); border-radius: 8px; padding: 10px; max-height: 260px; overflow-y: auto; margin-top: 8px; }
+    .editbar { background: #fff8e6; border: 1px solid #f5d58a; color: #7a5a00; border-radius: 8px; padding: 8px 12px; margin-bottom: 14px; font-size: 14px; }
+    @media (max-width: 640px) { .fgrid { grid-template-columns: 1fr; } .logo-img { height: 54px; } .nav-title { font-size: 15px; } }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAr0AAADICAMAAADSiqmxAAAAwFBMVEUAAAAAl9kA9/u1xQAAiLQAdKMAeKv0&#43;AAAd3gAo88AirWjtAAAirMAlMYAqtkAbpsAAP8ABXeirwCtvAAAYqioxQAAmrIB/AAAffoFbQp0CQe0xwAdjxj8BAEAyuJ2dgWoqwUB36Gw1gDL1wB49QMFrg&#43;qDgisag7ycAoDkFgkohQA&#43;ndsbmwAaGxqqQMAWnPrqAZjtAIAfcNnBGcArF4AIa2qVVXCxABVqlVyxAIAfMQAe8IAemxOtAD/cXEAjnZbzM18AAAAQHRSTlMA&#43;g3K46DXDwJao6hjpyZoAQJhwxevHgEDAwJjlgFMAhUFHVQDBAQFBJ9zAgKgBGEGjOUCBAQD1QOSWqjSegJuqKC2DQAAJn9JREFUeNrtnQdj2ziygKExWMVqVTJRseOWOO2S7N7eXnn//189AGwgCbCJlGUHs5tmUSzAx8FgMDNAqFkgZH94nuM4WiK27fhrD9jPQ0BK&#43;sqG/DJuj7e3t4ZhqOaYrJVNRu7S1zQdU5klgrGua76/BsquqRqqrxjG9fWcyfX1rcFoVjKyPN9TdB1N13NseSEIEy0MvPI9HlSrNckd5TQm7M7ni6urqwTgd0r/ji&#43;USljK0E0BJirY8QjASv/2MBqOBN7VFZUFI/jaMCLVMqMKMXfBJ/bCrEWoBl4r47erHAx0nM&#43;veCH8Ku07uu51OrCbamCNzOHU/K2byVuF9&#43;rqn4trRe&#43;o6FJ2Z52F8LtWjdaN3ut5ZjRkf/7zihgPR9U04wgxYqGr3s1E13yApWq7VrP3uqx5E4hXynYYSwKEfK0fuwm/oGyHzqq3Iot3BlL8jqB2ByjezHxwFL5tcjtfiOi9mit6T5dn8mut4SHwUvXrAwpVIzbJ9eJqIaZXwXu6hBTe2UAhkzeFbwu9V2KZv1P0jiC&#43;PhheZvx6b837MurZvgrpXSh6xxHnJHiJ&#43;iXaF8VvZyRafvHg5y4eCeLoKKN3oeg9vbNOhZfh&#43;2bmbiZ4ZAILaPcw1jMZSvdeMrxvCd8AeRq1hjy6eqPs3gvXNGg5Aryp8fAmZM3WG7FuwUhTUUP5HKaRiGiaUeAl3W0Dgte&#43;cvz4RDRvulhO8E1/&#43;vx8Ir1HulhRX7BYzNVS8SmyQaCNAy/pbef1t8dfdNGGf6CAtdLziY1sEOV7tRIZDio0&#43;iTXkK/PxhL9DcRMelyYEjEeUnxPN3yrinexWCjD4WSj19FbI3kL6WI7vOpXmde8ifYltu8YMeTCQIf5B&#43;NOMTh4RDOT6XUTuvbH95/&#43;weT9&#43;/cfWwjG/utWvrCuNgcmtu/9GAloRi2&#43;90olB52oepvtBvzx46f//mu1YgYbjTNZ/ePTl0aAyVC7fb2usjXUo5vpCzmG8WAQfNNQnUX6x7WC96TuQmu9Qe1&#43;fI/&#43;wSkM9M9/Un7fv/8i55fYDq9W&#43;9bMhvSRnJPMISPNfk&#43;SMgt658RsoFM2Iz9CSd8Ok/obiIZ9/9/VVdlLmSjh1acvch8bfsXhkpKBaPgjFVSSv8TfjQ&#43;p9iUzNgYv/ST1OWyijcqQ7yWPyJJT&#43;PHT6kq2QDT/9FH6RfuVZhoHNFJJHgE6zFGWqN4cYsN4N0/T4YnJe4hy5Uxkgw5qBtenvx7kqld/jyTx1IkS/vRRpn6x8zrpDaXwcqsWfXXvkVYfWa3eZevBRiEoNRqS&#43;iTX17cJ8LeKy64is3qx9ml&#43;1SjE/JUZv1ov5Su2&#43;V7CEBwdXoMWcEhmaKx4Q&#43;mhE4PhmNYnWbDqJNLmUNJ1kkLh/fJpvrpqkdWn/8hW3KA9VtKI&#43;V6Kyh5Vg//beYzBBs2LLRgUvJxN0lb0D0LnrZGSe1c9Ils1pvweFb3dvGXIk3SYTU3eDvhimeVrPnTo3FsyrF7Tel6GQPUmnx3PpYmWII3OJ5p3SOyGwZYnFpz1NU&#43;rNxyOxRHzK/6Yuarv0INe8TIbxmy&#43;tpLjm340fy9R3fu2kfbWYKNqVpCu1Gebo3HLf3aOcklLcBrMhiF2w2N5bW1Rh9PIjuD0r4qXlJgJpllfRdDERfY&#43;/msliocS&#43;B7eC/UVdlscpEbCZ5ZeQJ1HnK3APlul9Q7OUqyuwWyYEXiDAc4G0cJwbjxkZoMo3FehWkeX/V4NVjXFqvfjv66qfl6xBiZTNyQxHZr1VVEVKRk1qcX3WOrVXO&#43;vzoBviJay5XLyIt4MmrLdVteFF&#43;V4yDRmsp5roZQvJ3FsMmhh7Wval3JH&#43;ELN2eDnreMrUb5eU4/fEXir7wYZVOPkdisqiUBAPttNa0FZMschjToaYvNW5mN8VE6j6iUAf1D45jo3IddzbFrRlMye&#43;XApsbOXqt4apVL5xxcs8To02Q2CeJWkX7/STq1djtqLAn5LA3owYHzPNK80Op/A6w2L2jiKneWF5StqhKw8yZtEEcq91XJ4kJXuXxb1THEpelzscbBLqndBpTRz5msgXkmUb3OOkNjgY5Gut&#43;ha5Kojnf44oedlZM1LRaxYqelgNKre3yfi9&#43;mpFXjPYaX7&#43;VXcQoTT7JLqXazoMhGRPDqqBvBcuGSsN9m9x7lULRnfaQpC7VL1YKwdfZuh9G4PUb7xY1yKRq/Ba24GuZvlbCaGwabhiDfpdgCut&#43;jf4dd3Eb27&#43;M8/kzna2rKrdcmw7hXOAHBE3Gn/XWXTpdW7Dx&#43;SNU36G0V41dXylfvMjKTfFiLlS5MX502dXszpd/CN7QOT/6a5mu/1DgV72jVrXkD3aFR6r95lrSBbh3&#43;DBR7WyPxi23xvkd&#43;EdUfjh5ihKyohjW3HK6xF0ISqd5WubNKpfmVx891cALDQ8iUGtpTe2wa1JOv1apnmX2yZEFcVfm9640Z4B0eW0QVgOb0Ho4neqzdXVRLWzJuOO6y&#43;E6XssZ1&#43;ap1hWeWx1hTS&#43;55as8Q&#43;&#43;5Ciaxh3X6P879WZNHXxfBTFO9jyrn3XoHSOsk6vzWUE7x7uTW&#43;IttLMEnI2tLkfyq&#43;UXvKK3hlsdiqjd/XmqkqK3OlYRO/SsW1B7oNteQTdze6hbdKGWXTOfMWp3eg&#43;DeTb0ADrefI5r3z/Iw6TBInh8K6h227l9B6rKy0j0Cu3eVmcZzQQ3p3MOkoGmE3mUlv8HroXLUW&#43;WUsQylUdBwnJtrOnOveJWBT/44Nn1qIh0/7vnDWxLE&#43;bmg9JjtBgeiVKZ95CrzEBvSCFF58WYp/o3nnDc0gcwnUT/w3IFjmzdnqjioYm5NrMXCB6xPyrOnkWrlVQjwOFV&#43;rO&#43;F5zyM6Fhm9veheLM9NrNiWWnLibQbs/zJCXo779PenlQ1SZ0vWYobtcCn1JYnpX1GXzvWmiU&#43;0Zoc9MTpK0Y89Nb5Pm3Z/YX8TCanOH3coNh9&#43;TXi7kkRm6NzcRiqSlWmT0tjXfkRkPnLkq8plhqfeq8u1yzzbQezsuvUTz2vLIHHRigZtY8o4WZoHMOfgGDYeO9LJw89RcSCyJJhHRi9/PM04OMjf94Vhe5OxL722DwSdbPhU4QU&#43;kNwJfajZY6FR6xQvBCy7Bgj3rQvgK/6Z2L10/06x94hhrXUoW0vvp2ri969c1/eiV&#43;3SZU&#43;xanNMh0Egn0Rs01L/Co1SOpM7x2nrMnOZe5o0osh3e5DpxZ3rpIlxHP4&#43;Y3mN72aNNefQX02tJSWoMrpIoX0GnnqZ75dHoMwvQGIXxSBstKsHp5B08lHyHtSDK1ZuMMOtI7w6ZEO4O5nB6/8/o9GVjsO4l7Ivjr&#43;Zsrkh6tK58V2Q8PY5G7w3VvE6D5h2nhuuOvKWsZm8S6JTFIYn0cxYEtSDwvsVtt5dddW8PEdKLup3TeDeYXiLvxPXoqDP6UHWoZf1&#43;O6rubTIbUBi0zhm6mb4f8oGEVh95V3ei0xSTRcmweJN7xp&#43;L3llXADjl25veA&#43;8yXlTq0R2N6kbqLKzwKxqL3qfbBnhnrpUG1o&#43;QyfxI&#43;F2xlPjFfP5OuAJkGO9oGhStrDO//sBZxYreSektjNf&#43;uvdgVOLVFnz2Dxe/ssgifwUqaSi9/zs21nzVNc0arxIbi80jQqNG6i8g&#43;np7Sz74kB1xREjRexZ6jyfQS77&#43;Yc5n0mYlvUTT9dVKPA0fbjm0FSzGLCp9jB0r0tgmw5CsvDN7KKutkxRyiA6K3qnp5aPBhtB7IAoniXifJ7GYxyrbabbmfPVB4kMaSK8JXfZH0n0AD8bit0VKLkpF7&#43;T0Ep1xGr3JmHp9fT2/puXoEs2U1pg5Hh7T6l7JZyPSa5CZodVpnwPd9tCvlymGGSl6h/ocutF7d8sF2wyjF3FjZuZLS9ROOsiWPxuH3rtj9/2RaGbpa6wmCOutSWRp/gW/Ib0dz1lM2wbS27yodDDaxt4B9EbRvdd9hxmKb/DKyDXDqp2k6BXKqfRm&#43;rVIdafrhM/3pQ8bvjvI7l332dyLTd4Orwhd9ofnLX0qy23iOvluKHoF9J5uOXAtvzX7Kowh9Hr9dqaj&#43;B53rwReqnU9WnKm2OBJ85ceQrtQ0TsVvUWyEqyppGN1GKDdyPSGDXlA8pW3uMO&#43;97v44QIYp9WSqjnkGNssf&#43;yg6J2C3t0TS4Emgx1NlCaNrWm&#43;v2bOqnhkesHrvyco7trGP5fbTJZLMmmS&#43;eu25rYQMxSrxYenA/no5&#43;f0sBbdmaSOgm/rwnfzh/bim5C9WXohKZmi6z&#43;4ohO6pjlJQtN49IYA2oA9QfUOMzfovJM8tP4geaX7deQmNKFpWNE1DwbXyVL0No93mkhnYEz4bQSnH70mwJchG9p22PwTPDJwWERsy7UcIjb5T/ik3&#43;hH9FN2CPmbv4R6c9PYY98n5/EdNzmrTf4NZpNJ1LJZr&#43;7A5vegF85HLxkSPVfXZ4OqiHWml/abiQZp3i6tDKLSEm79Rky0rLmadTGU9WxRrInpDVJPStuz6fYoIfeKXr7lm3WGTu2H0&#43;m9O5wC70xrU72ivXIl9HbsQrC73wX5/rLLAgxRv39M6/MIQ7OQcFR6S6eOLoBeWrBq2YaUbo9AbzIW44Hwkm5vDtg5iV7x5mACZa7JLWRH7/JiYoLvWunekeiNaWZZe7Nr3hh2L/hDNW9SWCW&#43;UHqNp5/g6J1fw&#43;mMB&#43;&#43;bX5VvMBa93yon16gX5UXphY5jOZbuldaD3pPgpYluuwullxhFTvdHww6aBl8ytn3RcVGADOtEtNHopYXTc&#43;OIXoae&#43;yXpDbobojQ/PTyBXmhKpSiaxCUywzLle6H0Bsjr817q22nwDUR3bI9DbyCsePSy9Jo9ZlEE31PoNc02eLHO6mURsYR3RW4guEh6m2pZSWag0RR&#43;X9Lu&#43;lT0gmgO20qvUbibxqc37DWWk3OFw&#43;kNzC&#43;4ZUBNPBshkm3l0eh2mMLn0I3eIOxrEp2wlUFvp&#43;F49Nb7BDfRe5ekYDXHeA2k92lHZ2z9Wt1OamavYZDubR5d0&#43;UIppLM&#43;6/Cktyzy6RXeMbWwI1oCnoFTeyOZ/fOetHL0G3bavUU3SvdHk3m&#43;BXMlnvM2hrSKdxSCubXGESoyyvBv6zlsNVmfekl59mciV70YvQme1myPG0ZvoPpNfpaa&#43;Iy8X08ZrKJOVFFlYDupXA3j6YB9wXpHeBK0afwO1wYvbRS3qrYiSoald7DgFa361Em3en9&#43;iB2imJ3D2bFl7tBIKT3j4ujV3jdLhM3eOP0GgZXbWEuKQw3lF4Trfu3Oq5vX9id3g1B0sJCxSvqCgHp2IIXpxdq5xvkxW56lLdAb7XKo6iI2An0hoNaHdeiVHpYDhENHahuMOTKVpW910GvzP6irmtrv7dcXeq9hjdN7225Ep5Y&#43;Q6kd7eDIQMedk6xezd/PZT7GmN5wRzRbkQWxBdGLxnCxHuku5CKJ7b2xf7HN0PvISmiu2rZvXEgvTGypFM2tt4ljzaA4fR&#43;fShpX7YXW9xjbHAvTvdG4noceE/moShJVALh5uGNDpRXT695SNKFp6FXvHTCdEa63uXYWBJnezeYXuYsvslPzAwBecihKaQXLore&#43;3twhQYWv0Iu3lDSHd10ODu98rU2k99RYSXfe3QoveJt4mwKrrldrul6rXj3bxRtTqAXLSHTvhrRT2E/XYovjd6NmMw9LKH0yPo5DN9LovfA07samV7xTJntZx0nkyYUEXxxe6MPySnGCVmwbe6MV0DvvcjsrZnnoch7jb2xi6xcEL1QoneeWg7xaD4HX5esBnzOLWPh4hj2EDqJXnQk59VJD98MMLQ8aVu/jL9XqAVIA/wZ8wPUg8h7ja2xK1xdEr2bis9hQbdDubsbhV5xvBuuKBaxyrBOpdeIyTzGo&#43;7f/vSuL45eQRNRJVB6uj&#43;Fs4zRp22XRC&#43;rUbbiNo34MB69IPFHhZWuERl1J9P79MRS1zctcSoh8l&#43;F7u2ypEP0wO9Hr8GVNk/W2oxx6BV6KTFAbctaRzjvD06iN9X&#43;g1w0l6d768fo9YrDS/BmTVy9RXoJvvke0AvRjieD6d2KutCtFZF4loTcwcn0dpltC0bbhrCNrvRuR42QDIX01s70fCZ615dEb8Twnad1zb&#43;jaemtL8MGoliIUejt1BmT&#43;By2o&#43;peiXlTU/gieu03Ti/6SjcDub6m29jcSiq4DaJ3KVZAgWByp&#43;jtbffWG9JEAnoteOP0Ilr3dYLciqXI0WOheNNhcmefh15hmI59efQ6XWZtSAD5FLO2i6M3czONSq8ppje6IHqFIZK2PCXhZexemccsqFoOQudN&#43;LvQi0amd9kliEDcHOeiV5tNEaUzNr1rYexumd5AtOo&#43;fpDZ70OvJ1qs2HRR0eeh15TE9z6gi7IcQGTQVptIEhLlob8UvcNWKzxhkkO5ZG3QRf9NRa8k&#43;mXXk95aKpNE94ZD6RXFmP3wC9vh8FlSRMiF3f/erL934vq9N5oozCF6aHMHkce9iVrpHbSAH2QCP5EHljDwUPpaBNtASO/N8z05Y3GYKc6Ih93nGguBkN5N6XWIIhC1Ed3nCJlb8kj3Xx&#43;ROJ1PMLeLTh2vxC6ioAe995J5hRnDBdErepPKk2VAwnxDvO9A78nZ3uIOt&#43;FXP0NZuCCwFtEb15pp00X3BkicW6GnwWg7ttOBuDJQ7YrxydrXO5leqXa4JHpD4WVpxntY9Itwg4mqKSl8pqTrQCxruBGJl8iSHED3IBBGxhe6V3RiW2Q58JJ8q55UotNpVk2vi05oiy4rTK7QNcsD8NaWLU5sw&#43;VCqBv5Y3H337ZUCfoJ9G5umq4pfM4XoldS2YZ0I2nUkFUtluyO0oFeWztRZCVZW04s&#43;IboMMEM6t/iE&#43;IuJ7SlGVZ07xrZo2DBhHL57dSGE09TutEL3770bt4XojeQpMKmOzPRzfLEOqNWkGRIbucrETzlufcgMH308S/Und4BV38xu1dWxlyne135tS3HZIbfW6Z3Snht&#43;NwlLOms9M5eD73CYjXJd4r6xcKJXaDoPZ1eQPGuy/rM&#43;ehFr4ted1CrK907BrzU6t118BgoentEwXQY8GJT0TuG6hVINBG9kC/UNNLrviJ6AYGj9291qA54it4B8FrCPTMVvd0thyF2lgXbWFkOJ8PriPtD0duDXhM5/QvWw0HRe6rIyhArevvoXgR2L3z1PaCDovd0niTp1Kaitw&#43;9AWg/ellrZqd4CSUtA5gkDkTR24tedOOdCq&#43;it7fZsJF17e9Hb1GhethOr17XvSuwCx5S9J6qeV0QR&#43;Dt4oEe&#43;DbhFke/IquJ3v4rffil6e2KL3ZEmnej6O3rKpPUYdntJlop5ug9iOkNB69Tvzi9JnTCV15zX9Hbx&#43;QFDxryeiayHIq0kr9/1Ds2f51eYK3tVHrJiAV2G760QP8fit5T2bXguTGv52Ziek30d/3zLKUvHNCT&#43;NS8tpMthx08S/YFLumMNVL0noIudq2WPa5gGrvXLVIBTZHl8Dfapv6nf79CetNEnIawMrux6MsUMalvDl3boTkljQnwu2lizPgtkUXLU7qV0svs3r67T14IvQDiZBymMxq&#43;GCJf0&#43;yquGeQKXFLTo/lH3Vyjdk2Jty6rsW0bhi2WHAB8nzNno34cLQrtCJXMTDRstRXLv0/r&#43;AOTvLTricnp9Imp7fbnowhAdiy6wrYpikApvwU0QGUtEjn&#43;gC7SS6/LdKuUdPtDbn6M/L1KjQY6533ASX0LhKZo//gGT0VzoTmBnodT0RfQPAcx&#43;W0jDXBfo5KLlV2g7619Gsjr&#43;13xsa4vX6XyPWn/2NjgcuN37a/7puKDuBZluV5aTpp0NHwEEpQkp7vdSCWV6h7&#43;zX/eMIXshDWzqjGaQb0Oz1OHkimn52FlZhMBLGWSoaCNPm7n&#43;6kpTpK5oSpdK&#43;Sc8nSRDFfDGf3dOhdnQWAIBuY2y0EY2/IpERJi88QZUMuUbyfkXGaJWQYqkmVvE55NBS9Sl6tbDaqDZQoUaJEiRIlSpQoUaJEiRIlSpQoUaJEiRIlSpQoUaJEiRIlSpQoUaJEiRIlSpQoUaJEiRIlSpQoUaJEiRIlSpQoUaJEiRIlSpQoUfJq5FXU&#43;zlMdeI7VTDmVcvud65WZdzeKgJesSS1weHlSrWG3W6TldINikLmp0uUvLZm2&#43;ZSrCJjoEi5THpZfe0yvWASuaAOo4Szza7Mm7vxjIb0WW/gcxPjCpFLNhzQkuAr3t8gOk5vVQTgsTLfy5Z3DMBEWwjRw4i2tEd3ISLDzm7Xcmlo2uVQyQvqXl/7t6axX4XYtu9TqI1bmP7ymVgysyBGXn6QD2i8W/qWntRpOii7QV&#43;xcoH0SvY4w7qmrel&#43;R5MqXnJ5XGwILNyFHJk7bi9dfTR6ib5NT4utpuOcZFMf3elooSu5AHoZKnSvuXDCMsTAb02NNSGZP4l&#43;xgO2MmsVM9&#43;m1JLv0RAiJ724BafT&#43;9k4kqEkVtSNJo37S2KN6MP7Cen1uMvrDpgifix99pL05gdtFSyvi16GFIqmchiVdC/dNRUE6xKc3fDK6aWTP89yvq0VdWeid6b7EE1l/FbondmAHmtH8PC&#43;ano9MgHUdazryn1xNnopvuGZ6J05UJvX&#43;frsjdAL6U7WWNE7Ab3J5rZCfM9Fb3VmH1Z3ZX/d9M4UvVPRu99bFvmfiV3aMFy3zkXvTC97zQJPm70RegOe3oPiblx63TzWAdg2ty7PFEzj963TO&#43;PdZrGJNNyN3s3F0ws8vUfF3bj0khlTqRMB7IIcF0KB1zf&#43;aZqU&#43;V8t7JimSX5BJ3qxg&#43;43SXBBFKO/9VkrvWCaYYjEF&#43;COCBH5DST0hplPoBqP04/ecEsDRLbpVb5/L78sHL2JLlAxFKPSy2FFf7NyfLEHG76t/zQ5ZWx&#43;3mVdnRmtQYiiKI0fiyqnbaaXus1&#43;ZV9Z67NmesH8zN&#43;WWY23gZuNdNQo697A5Mb4ZnpZDJNZi03bFSEYYWiSbxpRSJcmyHsTkYuZYUavDj8/kyNMxd5E9LI&#43;2kI&#43;ZcLlT0OmqBwqLHqlwSdBPrpZO77j&#43;4IoTBG95EYgfRt47S/Vveulz27EsQSBNM/PlBEgN0DF8Tzu6yV6A/ZEaxox1KZ7A7nBsl6Te/GX7EaCp&#43;/Zub7eiWdtavY2Gb20Mwpfa2WeDL5PXZdUNJt1lvktISTxxC/Z3/1vHvNy0sN0PLOdKsAcva7Le32pfEYFvPmnPL3UPF/S&#43;0g9Jrrme1BfrlvTG/jxI1F7mpMzztELIaJn0sgT2bbDvwV1ekPyRKl8M3m7ABzmzp39&#43;EFuZE2XuL85SZtAlLw82eO42QkUvhPSS7oEF&#43;ZoMjzuUAiQI5PE8xB&#43;4QvpN&#43;aJZ3j5LLQF6x7yNe5I2wIpvXvMuThMevFl/k1tL6A3pMtwZWewrhN&#43;ywPBkiBZiT7yEsJ53Yuc4jCdHrGW0EssATIipKKZVBFHG/QzpsEYmL&#43;IQ4zbL8n7TQYTjTYN/zl518h1FL0T0kvwym2H9OMd6fQKM4mtmsVrJfRmambv6HrZdVyyMnh6oQhn0Pc0OGitcae3a/RSHajXfdMaH03jga/j&#43;iHJmgive8uH6eSCnkz3Qv70aWzahjrD/FqbuJB5&#43;1yQhELZit5J6UXA0XtzUwa6hK9dWBiU3qwLqw4vS6p7gTsxvRduhdiCOr0geInyYIkCXvHyi1Omd2/r9egOU0Kvw93WH8zwDTiieTb3evZoSNH7AvRCUGDjoZtn0pvg641BaWV66/21ldBrAxesiYmFXIBHej&#43;/y4xeKbw8vrJ7Td6hgl4sPsmGHVTQS3j&#43;VSxcY3aZzQb9SR6isU1cEMxNFb3T69510Vup1nQaOyqZ3ZkyegkTplT3Ii5cUrcKOwJTM4KjN5Cru/xFMxPAdWnYXMDTK3mQiD2Kn4VgkL9H3Cnz9orBwbMWesVX0lSy56T0clMnK7X6&#43;BVkm64o4&#43;70uvALyXWvWYrknXE6rkZvWArecZnkN4K11K7Nj7Ety6IL4TZD3q3O2oo4D37VJDtJTi/5xzp/fLcwYTivNHV8kEYpG9vkqckstzRrYyEl5D6V8p2S3k1Br8t6ijMkXSvJV7QwbqHXJfBQCxjv5R4zajn8IdJiFizr9HL&#43;iJmV5U06WhEsQQ/KA4PdZO2bHUNdAJtdnV6MyV06nAlgMzx5ekMu1NgufB&#43;cWxHb&#43;&#43;QyJUe1C9GSRY/kd2w5Dv33GtSKxaQ&#43;h9LQDmipcc6v9AulJeU6ve6erQDQSZldDbWs6F5TsHjhJt&#43;p0FtYtITMm/x0WhEsQQ7LDRG4zZNxYG9n&#43;csleunjsLt0OR&#43;hWaG3uGoB7xLxk00ioZlchl9mf2TNpGLMzu1zKNHLjcUY4J7an3D8/hm4WUuVXursJJO9Q8wWPxpWiikP92bNVLXT71To9bjYIvPxkSk8M4TMPU3ndtwsEJ6O6XsGZlF4haOXLiXuHu8j9irq/PIiRy9wk0DIS0gFueot1iPDOAbOxHLh&#43;19B8JNba/v5eDxGE2e8Knr5xDO35MXaw1Na6&#43;HhKea9BRV6bVg&#43;HBP3haBgT4XeejwvzvwHJXoLq5fYIr/WoWkulyaNLsj4wsxjkJ2b/OuPP/7Ybs2kIA8S0Aso/m4QIO&#43;iYobF7qig1&#43;LWzffbYo3YK/QxxOndxjv&#43;PXRh95mWj&#43;B0r7HZqAJqZ6B3q3P0Lgu9xNkAu7Doqgq9BJw4i5yhYT67BnpZjFhUth3cDIiK7uVfKYF7GjPycouGcwGjrSmg14Jwd9wk/l2w&#43;EsV9LrrbNqFSyuGOdNWqaKKWXzgphY0bzlslPUwPb1/FhNqaoDm9FamG0vQxPTafGBw1GxWsw6Fkm/UhpvPNd3LRcrOXBpI4NBwAhqnQ35Lj6LAmMXCwg9NowFFnieOkMTAaULI30SvpHsLnwYPb3ERtxo/5JXpLUWnK3bP4zFzMBfK4mOxyisM4oxeXJuaow6TwqTXi7jMzNaIqvQWh8hcc5RerxoFoWv&#43;0kPpq2cibSa6y1&#43;5uYyAq&#43;fAGTOlKB6t8KhJWjZ5tOJZFb1nojcslrwsMr2W0RvmKrpCr9t8bRG9Zm5fEk7CoE5vYHKAz&#43;T0ku/V/cc6jXKACr1WObQ5X0BO6K1Gz8MNiNqvmj21rGhlRe/5fQ7FfIyNohIoi2WtCr1Wf3pRnF2ziLfpTS8DhMyTRMsfNISsfNISvSZo3Npwjd4ZbMQ&#43;GaikF5mK3hen19J5C7ZY8y/Pv6T0OgPoRalhQH4Si&#43;iFrrr3kaWHYEGJNvpSRc9itRmiZnor7ZQ/gFdB8jOyFL0vSS&#43;EhYvM4idjdbt3XHpZrC9AvBtK7yw9mwmi5TuswU18WIvpDVro1d2SlgVZaqeyHF6Y3iUXTeDRpTBfSu9SMmsbRO&#43;amL5FiK3AciiC5sUVKDC/kAuWXVvBc&#43;BhtxXTCxJ6c58DsXy3Heze0ruu6D07vUsoB6WY/FhYmbVVfQ6z4fRG0YaM&#43;HlyW51ezuewF4hl7Z01FKo0ogtxtFCF63LVVnex2ZPePPlDdwpvN&#43;e4qD4bKJ/D&#43;ehlRHKtGsfE6MXcqsMD5&#43;&#43;1EkizjtqV/b1clw/SvTWJKqsVZmm&#43;BeVTll6rMCho4qJnsIViST0HmeVg5e9uebkit0xS13Z8SE&#43;z1qv0Fq445KlKfGPrXpMGAtBfLFubT6JwiSqMUbAtDt6ksQPpIKmL6bUnobdw3dlJUEySE0y0Ml0vDgDKHtn8c26OZaGfPel1OA8GlyLC&#43;/eWpSfTZKsVs0rlDCWjWw7g8OmUSWgjmY4X0b4745jz4ZXjHKam1yzcy0QLmpkLi7IL24gvN/zNB&#43;DUbxhyrrze9K6LMB3soTCqGAikkR7i4o4dveJ8Lujdo4efrOaFkrHone3BW6/XnuetvbVfyhqeuVlMuMPnxXx&#43;fAxMs1y&#43;/yz0ciDQla84ZMVB6A4qnubTSLVsSFjrOgtSCxJl7BVKm1Lfl97QLPRpXm9ty8X6eMzLkbxFpYErpbd41gipAurj0kvD/1nmNpOy99SEbDjEheMoi&#43;&#43;1tEp87&#43;T0cqkVul0EL3h0jwk7cxMnd4t1x8ssiKBYOx5C7zIqbhcnERz3hN6CU5wXrCilrhb0Yu44AF/ZvuPRKxW7MCP5PMcfmkO0tOWUCiach17&#43;NaJFSBxuuNAdWKcBQcnN6nkJkjUXnrwrYdqJXqpS8xxrmtbjHSJUSpYi7w65Fc8p58enj8aNXLpm07t1FH2T02sXyQtow&#43;cX/qDquuJwnYxeXPI2VSJwMD9a4Cxxucg3oxsglYwhG3aPQ&#43;gth&#43;2mz1C7FXHQRWmTDlasxVGOsxMF2uh14abwLuy4ynzynGK&#43;y9vo1brQW8&#43;ID0Ge3EzwpbZD8KV0RFoLKrfaH8MB9CJu7TzNpQhQW5sUCZyVsAtVS2dieql&#43;4Pbh3km6CmeFxghdRKkhi6dX3kdhR3ofavRS0xLL73lHcVxrkiNY&#43;O/91&#43;ykuPKO/ZuDuv4ico4HOzdohW&#43;Si7mcqrSxy3e0V/hOZzlg7O7BK7sm16K4LWzv7VJIbh7nAI30cj5Qu5vuzQ8D4Y0wg9RKq5CBoAZllmuH6IxLstugljt1Ay6&#43;N92TIPCK9zfdEiEUlj3Bf2fPVjwaWNVcecXfRLqXTHZoPbGg6liv5Hun8zpbVMeszbLjnG1t9OJyRjyKoi14AuWKixrwSzG&#43;FN51yZiW0LtH3G6DuYLe3hSqNn2&#43;oB7LhqkrT6tnz5e371Kmw8n0YtFuK9hm5RrM2gYLu6cD5KlfaaAMPdJn9RJ1LaVXT2YwbfQ&#43;Z72JW6oiZdvtlHd6BcuuVBNxaU56dqvmpvamYZrKn85C4Zsu1r3cj0OUPBj/KNTtm7QZ1pfMKGAO3vJV9vArbVqdozdk5S9wMm3Dmu8pAE&#43;TpcMiW8qS1O4gnx5rxx8SbCyNgqPTerdElYVoubaSAhv0gJ2XnqfFowk323V2ZDO9ayc9zuNmWOYvGkHmawkl5E6satpyTA9wi9o2Nl&#43;DFZIaIZZTYcjLL0WPXad1eIqDHunjp19NFoejTcheJbpXDb0Tlxm02bOVTr8lN&#43;S4dnKzSvWOoH6HfQvAs5Ja47s4/QHrjgMt8oto/kyn7gHocgvMvS&#43;/k/xtqwQQHA75DpW0ujpAvf51Y3vQbE2AymEP4Q1/xXQYiZkx7pFLJR88pWcSNULyXTpK/D8sI648KNMgHAAAAABJRU5ErkJggg==" alt="لوجو دار مشكاة" class="logo-img" onclick="goHome()">
+    <div class="nav-title">النظام الأكاديمي الداخلي</div>
+    <div class="userbox" id="userbox">
+      <span class="who" id="whoName"></span><span class="role" id="whoRole"></span>
+      <button class="linkbtn" onclick="showChangePassword()">تغيير كلمة المرور</button>
+      <button class="linkbtn" onclick="doLogout()">خروج</button>
+    </div>
+  </div>
+
+  <div class="container" id="app-content"></div>
+  <div id="toast"></div>
+
+  <datalist id="dl-educators"></datalist>
+  <datalist id="dl-children"></datalist>
+
+  <script>
+    var SECTIONS = [{"key":"educators","title":"متابعة وتطوير المربين","icon":"🧑‍🏫","color":"#008ccf","desc":"خطط التطوير، الدورة الثلاثية، وملاحظات الأداء.","nameKey":"educatorName","fields":[{"key":"educatorName","label":"اسم المربي","type":"educator","required":true},{"key":"obsDate","label":"تاريخ الملاحظة","type":"date","required":true},{"key":"strengths","label":"نقاط القوة","type":"textarea"},{"key":"improvements","label":"نقاط التحسين","type":"textarea"},{"key":"goal","label":"الهدف المطلوب وخطة التطوير","type":"textarea","required":true},{"key":"stage","label":"المرحلة الحالية","type":"select","options":["متابعة 1","متابعة 2","متابعة 3"]},{"key":"result","label":"نتيجة المتابعة","type":"textarea"},{"key":"recommendation","label":"التوصية النهائية","type":"textarea"}]},{"key":"quran","title":"خُلُق القرآن","icon":"📖","color":"#8fb22a","desc":"خطط التطوير للأطفال ومتابعة تقدمهم.","nameKey":"child","fields":[{"key":"child","label":"اسم الطفل","type":"child","required":true},{"key":"skill","label":"الجانب / المهارة المطلوبة","type":"text","required":true},{"key":"currentLevel","label":"المستوى الحالي","type":"text"},{"key":"goal","label":"الهدف المطلوب","type":"textarea","required":true},{"key":"plan","label":"خطة التطوير والأنشطة","type":"textarea"},{"key":"duration","label":"مدة الخطة","type":"text","placeholder":"مثلاً: 4 أسابيع"},{"key":"owner","label":"المسؤول عن التنفيذ","type":"educator"},{"key":"result","label":"نتيجة المتابعة","type":"textarea"},{"key":"finalEval","label":"التقييم النهائي (هل يحتاج خطة أخرى؟)","type":"select","options":["لم يُقيَّم بعد","لا يحتاج — تم تحقيق الهدف","يحتاج خطة أخرى"]}]},{"key":"behavior","title":"تعديل السلوك","icon":"🌱","color":"#f39c12","desc":"متابعة التحديات السلوكية للأطفال والإجراءات.","nameKey":"child","fields":[{"key":"child","label":"اسم الطفل","type":"child","required":true},{"key":"target","label":"السلوك المستهدف","type":"text","required":true},{"key":"date","label":"تاريخ المتابعة","type":"date","required":true},{"key":"improvement","label":"التقييم (مدى التحسن)","type":"select","options":["تحسن كبير","تحسن ملحوظ","تحسن بسيط","لا يوجد تحسن","تراجع"]},{"key":"nextAction","label":"الإجراء التالي","type":"textarea"},{"key":"duration","label":"مدة الخطة","type":"text","placeholder":"مثلاً: أسبوعين"}]},{"key":"complaints","title":"الشكاوى الأكاديمية","icon":"📩","color":"#e74c3c","desc":"شكاوى أولياء الأمور والحالات المفتوحة.","nameKey":"subject","fields":[{"key":"date","label":"تاريخ الحالة","type":"date","required":true},{"key":"subject","label":"الموضوع باختصار","type":"textarea","required":true},{"key":"action","label":"الإجراء الأكاديمي المتخذ","type":"textarea"},{"key":"owner","label":"المسؤول عن المتابعة","type":"educator"},{"key":"status","label":"حالة الشكوى","type":"select","options":["مفتوح","مغلق"]},{"key":"result","label":"النتيجة النهائية","type":"textarea"}]},{"key":"training","title":"التدريب المهني","icon":"🎓","color":"#6c5ce7","desc":"خطة التدريبات، الحضور، وقياس الأثر.","nameKey":"topic","fields":[{"key":"date","label":"تاريخ التدريب","type":"date","required":true},{"key":"topic","label":"موضوع التدريب وأهدافه","type":"textarea","required":true},{"key":"attendees","label":"أسماء الحضور","type":"textarea","placeholder":"اكتب الأسماء مفصولة بفاصلة"},{"key":"application","label":"متابعة التطبيق العملي","type":"textarea"},{"key":"impact","label":"قياس أثر التدريب في العمل","type":"textarea"}]}];
+    var current = null;   
+    var cache = {};       
+    var TOKEN = null, ME = null;
+
+    function $(id) { return document.getElementById(id); }
+    function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function todayStr() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+    function sec(key) { return SECTIONS.filter(function (s) { return s.key === key; })[0]; }
+    function toast(msg) { var t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(t._h); t._h = setTimeout(function () { t.style.display = 'none'; }, 3500); }
+    function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+    function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+
+    
+    var API_URL = 'https://script.google.com/macros/s/AKfycbz8wXl9dRSznek6HvxIxkCbad9F7U2HMWnjKpWLl2pY-sYXi9YYXVoN6RdnGwwCuKG0/exec';
+    function call(fn, args, ok, fail) {
+      fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: fn, args: args || [] }) })
+        .then(function (r) { return r.json(); })
+        .then(function (res) { if (res.ok) { if (ok) ok(res.data); } else fail(new Error(res.error)); })
+        .catch(function () { fail(new Error('مش قادر أوصل للسيرفر، اتأكد من النت وجرّب تاني')); });
+    }
+    
+    function api(fn, args, ok, fail) {
+      call(fn, [TOKEN].concat(args || []), ok, function (e) {
+        if (e && e.message === 'SESSION_EXPIRED') { sessionEnded(); return; }
+        if (fail) fail(e); else toast('⚠️ ' + e.message);
+      });
+    }
+    
+    function pub(fn, args, ok, fail) {
+      call(fn, args, ok, fail || function (e) { toast('⚠️ ' + e.message); });
+    }
+
+    
+    function startApp() {
+      var saved = load('dm_token');
+      $('app-content').innerHTML = '<div class="loading">جاري التحميل...</div>';
+      if (saved) {
+        TOKEN = saved;
+        call('whoAmI', [saved], function (u) { signedIn(saved, u); },
+          function () { TOKEN = null; store('dm_token', null); checkSetup(); });
+      } else checkSetup();
+    }
+
+    function checkSetup() {
+      pub('needsSetup', [], function (need) { need ? showSetup() : showLogin(); });
+    }
+
+    function authBox(title, sub, fields, btn, onsubmit) {
+      $('app-content').innerHTML = '<div class="panel auth"><h2>' + title + '</h2><p>' + sub + '</p>' +
+        '<form id="authForm">' + fields.map(function (f) {
+          return '<div class="fld"><label for="a-' + f[0] + '">' + f[1] + '</label><input id="a-' + f[0] + '" name="' + f[0] + '" type="' + (f[2] || 'text') + '" required' + (f[3] ? ' autocomplete="' + f[3] + '"' : '') + '></div>';
+        }).join('') + '<button class="btn" id="authBtn" type="submit">' + btn + '</button></form></div>';
+      $('authForm').onsubmit = function (e) { e.preventDefault(); onsubmit(this); };
+      var first = $('authForm').querySelector('input'); if (first) first.focus();
+    }
+
+    function busy(on, label) { var b = $('authBtn'); if (!b) return; b.disabled = on; if (label) b.textContent = label; }
+
+    function showLogin(msg) {
+      setUser(null);
+      authBox('تسجيل الدخول', msg || 'ادخل باسم المستخدم وكلمة المرور اللي خدتها من رئيس المنسقين.',
+        [['username', 'اسم المستخدم', 'text', 'username'], ['password', 'كلمة المرور', 'password', 'current-password']], 'دخول',
+        function (f) {
+          busy(true, 'جاري الدخول...');
+          pub('login', [f.username.value, f.password.value], function (res) { signedIn(res.token, res.user); },
+            function (e) { toast('⚠️ ' + e.message); busy(false, 'دخول'); });
+        });
+    }
+
+    function showSetup() {
+      setUser(null);
+      authBox('الإعداد الأول للنظام', 'مفيش حسابات لسه. الحساب ده هيبقى حساب <b>رئيس المنسقين</b>، ومنه تقدر تضيف باقي المستخدمين.',
+        [['name', 'الاسم'], ['username', 'اسم المستخدم (إنجليزي من غير مسافات)', 'text', 'username'], ['password', 'كلمة المرور (6 على الأقل)', 'password', 'new-password'], ['password2', 'تأكيد كلمة المرور', 'password', 'new-password']], 'إنشاء الحساب والدخول',
+        function (f) {
+          if (f.password.value !== f.password2.value) { toast('⚠️ كلمتين المرور مش زي بعض'); return; }
+          busy(true, 'جاري الإنشاء...');
+          pub('setupFirstUser', [f.name.value, f.username.value, f.password.value], function (res) { signedIn(res.token, res.user); },
+            function (e) { toast('⚠️ ' + e.message); busy(false, 'إنشاء الحساب والدخول'); });
+        });
+    }
+
+    function signedIn(token, user) {
+      TOKEN = token; ME = user; store('dm_token', token); cache = {};
+      setUser(user); goHome();
+      api('getLists', [], function (l) { LISTS = l; fillLists(); });
+    }
+
+    function setUser(u) {
+      $('userbox').style.display = u ? 'flex' : 'none';
+      if (u) { $('whoName').textContent = u.name; $('whoRole').textContent = u.roleLabel; }
+    }
+
+    function sessionEnded() { TOKEN = null; ME = null; store('dm_token', null); showLogin('الجلسة انتهت، سجّل دخول تاني.'); }
+
+    function doLogout() {
+      var t = TOKEN; TOKEN = null; ME = null; store('dm_token', null);
+      if (t) call('logout', [t], null, function () {});
+      showLogin('تم تسجيل الخروج.');
+    }
+
+    function showChangePassword() {
+      current = null;
+      authBox('تغيير كلمة المرور', '<button type="button" class="back" onclick="goHome()">→ الرئيسية</button>',
+        [['old', 'كلمة المرور الحالية', 'password', 'current-password'], ['pw', 'كلمة المرور الجديدة', 'password', 'new-password'], ['pw2', 'تأكيد الجديدة', 'password', 'new-password']], 'حفظ',
+        function (f) {
+          if (f.pw.value !== f.pw2.value) { toast('⚠️ كلمتين المرور مش زي بعض'); return; }
+          busy(true, 'جاري الحفظ...');
+          api('changeMyPassword', [f.old.value, f.pw.value], function (m) { toast(m); goHome(); }, function (e) { toast('⚠️ ' + e.message); busy(false, 'حفظ'); });
+        });
+    }
+
+    
+    function goHome() {
+      if (!ME) return showLogin();
+      current = null;
+      var h = '<div class="welcome-text"><h2>أهلاً ' + esc(ME.name) + ' 👋</h2><p>اختر القسم الذي تريد ' + (ME.perms.add ? 'إدخال بيانات أو ' : '') + 'متابعة العمل فيه</p></div><div class="grid">';
+      SECTIONS.forEach(function (s) {
+        h += '<div class="card" style="border-top-color:' + s.color + '" onclick="openSection(\'' + s.key + '\')">' +
+             '<div class="ic">' + s.icon + '</div><h3 style="color:' + s.color + '">' + esc(s.title) + '</h3><p>' + esc(s.desc) + '</p>' +
+             '<button class="btn" style="background:' + s.color + '">فتح القسم</button></div>';
+      });
+      if (ME.perms.report) h += '<div class="card" style="border-top-color:#2d3436" onclick="openReport()"><div class="ic">📊</div><h3>التقرير الشهري</h3>' +
+           '<p>ملخص شغل الشهر في كل الأقسام وتحميله PDF.</p><button class="btn" style="background:#2d3436">فتح التقرير</button></div>';
+      if (ME.perms.audit) h += '<div class="card" style="border-top-color:#2d3436" onclick="openActivity()"><div class="ic">🛡️</div><h3>سجل النشاط</h3>' +
+           '<p>مين دخل، ومين أضاف أو عدّل إيه وإمتى.</p><button class="btn" style="background:#2d3436">فتح السجل</button></div>';
+      if (ME.perms.users) h += '<div class="card" style="border-top-color:#636e72" onclick="openUsers()"><div class="ic">👥</div><h3>المستخدمين والصلاحيات</h3>' +
+           '<p>إضافة المنسقين والمشرفين وتعطيل الحسابات.</p><button class="btn" style="background:#636e72">إدارة المستخدمين</button></div>';
+      h += '</div>';
+      $('app-content').innerHTML = h;
+      window.scrollTo(0, 0);
+    }
+
+    
+    function openSection(key, tab) {
+      current = sec(key);
+      var s = current, canAdd = ME.perms.add;
+      $('app-content').innerHTML =
+        '<div class="panel"><div class="bar"><button class="back" onclick="goHome()">→ الرئيسية</button>' +
+        '<h2 style="color:' + s.color + '">' + s.icon + ' ' + esc(s.title) + '</h2>' +
+        '<div class="tabs">' + (canAdd ? '<button class="tab" id="tab-new" onclick="showForm()">➕ إضافة جديد</button>' : '') +
+        '<button class="tab" id="tab-list" onclick="showList()">📋 السجلات</button></div></div><div id="sec-body"></div></div>';
+      window.scrollTo(0, 0);
+      (tab === 'list' || !canAdd) ? showList() : showForm();
+    }
+
+    function setTab(which) {
+      ['new', 'list'].forEach(function (t) {
+        var b = $('tab-' + t); if (!b) return; var on = t === which;
+        b.className = 'tab' + (on ? ' on' : ''); b.style.background = on ? current.color : '#fff';
+      });
+    }
+
+    function fieldHtml(f, val) {
+      var has = val !== undefined && val !== null;
+      var id = 'f-' + f.key, req = f.required ? ' required' : '', ph = f.placeholder ? ' placeholder="' + esc(f.placeholder) + '"' : '';
+      var lab = '<label for="' + id + '">' + esc(f.label) + (f.required ? ' <span class="req">*</span>' : '') + '</label>';
+      var vAttr = has ? ' value="' + esc(val) + '"' : '';
+      var input;
+      if (f.type === 'textarea') input = '<textarea id="' + id + '" name="' + f.key + '" rows="3"' + req + ph + '>' + (has ? esc(val) : '') + '</textarea>';
+      else if (f.type === 'select') {
+        var opts = f.options.slice(); if (has && val && opts.indexOf(val) < 0) opts.unshift(val);
+        input = '<select id="' + id + '" name="' + f.key + '">' + opts.map(function (o) { return '<option' + (has && o === val ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('') + '</select>';
+      }
+      else if (f.type === 'date') input = '<input type="date" id="' + id + '" name="' + f.key + '"' + req + ' value="' + (has ? esc(val) : todayStr()) + '">';
+      else if (f.type === 'educator') input = '<input type="text" list="dl-educators" id="' + id + '" name="' + f.key + '"' + req + vAttr + ' placeholder="اكتب أو اختار من القائمة">';
+      else if (f.type === 'child') input = '<input type="text" list="dl-children" id="' + id + '" name="' + f.key + '"' + req + vAttr + ' placeholder="اكتب أو اختار من القائمة">';
+      else input = '<input type="text" id="' + id + '" name="' + f.key + '"' + req + vAttr + ph + '>';
+      return '<div class="' + (f.type === 'textarea' ? 'wide' : '') + '">' + lab + input + '</div>';
+    }
+
+    function showForm() {
+      setTab('new');
+      var s = current;
+      $('sec-body').innerHTML = '<form id="recForm" onsubmit="event.preventDefault(); submitRecord();"><div class="fgrid">' +
+        s.fields.map(fieldHtml).join('') + '</div><div class="actions">' +
+        '<button type="submit" class="btn" id="saveBtn" style="background:' + s.color + '">حفظ البيانات</button>' +
+        '<button type="button" class="btn gray" onclick="goHome()">إلغاء</button></div></form>';
+    }
+
+    function submitRecord() {
+      var btn = $('saveBtn'), form = $('recForm'), data = {}, key = current.key;
+      current.fields.forEach(function (f) { data[f.key] = form.elements[f.key].value; });
+      btn.disabled = true; btn.textContent = 'جاري الحفظ...';
+      api('saveRecord', [key, data], function (msg) {
+        toast(msg); delete cache[key]; addToLists(key, data); if (current && current.key === key) showForm();
+      }, function (e) {
+        toast('⚠️ ما اتحفظش: ' + e.message); btn.disabled = false; btn.textContent = 'حفظ البيانات';
+      });
+    }
+
+    
+    function showList() {
+      setTab('list');
+      var key = current.key;
+      if (cache[key]) return renderList(cache[key]);
+      $('sec-body').innerHTML = '<div class="loading">جاري تحميل السجلات...</div>';
+      api('getRecords', [key], function (res) { cache[key] = res; if (current && current.key === key) renderList(res); });
+    }
+
+    function renderList(res) {
+      var s = current;
+      if (!res.rows.length) { $('sec-body').innerHTML = '<div class="empty">لسه مفيش سجلات في القسم ده.' + (ME.perms.add ? ' ابدأ من "إضافة جديد".' : '') + '</div>'; return; }
+      var isComp = s.key === 'complaints', canStatus = isComp && ME.perms.status, canEdit = ME.perms.add;
+      var statusIdx = isComp ? s.fields.map(function (f) { return f.key; }).indexOf('status') : -1;
+      var logIdx = s.fields.length + 2;
+      ROWMAP = {}; res.rows.forEach(function (r) { ROWMAP[r.row] = r; });
+      var h = '<div class="bar"><input class="search" placeholder="🔍 بحث..." oninput="filterRows(this.value)">' +
+              '<span style="color:var(--muted)">' + res.rows.length + ' سجل</span>' +
+              '<button class="btn small" style="background:' + s.color + ';margin-right:auto" onclick="refreshList()">تحديث ↻</button></div>';
+      h += '<div class="tbl-wrap"><table><thead><tr>' + ((canEdit || canStatus) ? '<th style="background:' + s.color + '"></th>' : '') +
+           res.headers.map(function (x) { return '<th style="background:' + s.color + '">' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody id="rows">';
+      res.rows.forEach(function (r) {
+        h += '<tr>';
+        if (canEdit || canStatus) {
+          h += '<td class="rowact">';
+          if (canEdit) h += '<button class="btn small" style="background:' + s.color + '" onclick="showFollow(' + r.row + ')">📝 متابعة</button>' +
+                            '<button class="btn small gray" onclick="showEdit(' + r.row + ')">✏️ تعديل</button>';
+          if (canStatus) {
+            var next = r.vals[statusIdx] === 'مغلق' ? 'مفتوح' : 'مغلق';
+            h += '<button class="btn small" style="background:' + (next === 'مغلق' ? '#27ae60' : '#95a5a6') + '" onclick="toggleStatus(' + r.row + ',\'' + next + '\')">' + (next === 'مغلق' ? '🔒 إغلاق' : '🔓 إعادة فتح') + '</button>';
+          }
+          h += '</td>';
+        }
+        h += r.vals.map(function (v, i) {
+          if (i === statusIdx) return '<td><span class="pill ' + (v === 'مغلق' ? 'closed' : 'open') + '">' + esc(v || 'مفتوح') + '</span></td>';
+          return '<td' + (i === logIdx ? ' class="log"' : '') + '>' + esc(v) + '</td>';
+        }).join('');
+        h += '</tr>';
+      });
+      h += '</tbody></table></div>';
+      $('sec-body').innerHTML = h;
+    }
+
+    function filterRows(q) {
+      q = q.trim();
+      Array.prototype.forEach.call($('rows').children, function (tr) { tr.style.display = !q || tr.textContent.indexOf(q) > -1 ? '' : 'none'; });
+    }
+    function refreshList() { delete cache[current.key]; showList(); }
+    function toggleStatus(row, status) {
+      var r = ROWMAP[row];
+      api('setComplaintStatus', [row, status, r && r.check], function (m) { toast(m); refreshList(); });
+    }
+
+    
+    var ROWMAP = {};
+    function recTitle(r) {
+      var i = current.fields.map(function (f) { return f.key; }).indexOf(current.nameKey);
+      var t = i > -1 ? r.vals[i] : ''; return t.length > 60 ? t.slice(0, 60) + '…' : t;
+    }
+    function historyHtml(r) {
+      var log = r.vals[current.fields.length + 2];
+      var meta = 'سجّله ' + esc(r.vals[current.fields.length + 1] || '—') + ' يوم ' + esc(r.vals[current.fields.length] || '—');
+      return '<div class="muted">' + meta + '</div>' + (log ? '<div class="history">' + esc(log) + '</div>' : '<div class="muted" style="margin-top:6px">لسه مفيش متابعات على السجل ده.</div>');
+    }
+
+    function showEdit(row) {
+      var r = ROWMAP[row], s = current; if (!r) return refreshList();
+      $('sec-body').innerHTML = '<div class="editbar">✏️ بتعدّل السجل: <b>' + esc(recTitle(r)) + '</b> — التعديل هيتسجّل باسمك في خانة المتابعات.</div>' +
+        '<form id="editForm"><div class="fgrid">' + s.fields.map(function (f, i) { return fieldHtml(f, r.vals[i]); }).join('') + '</div>' +
+        '<div class="actions"><button type="submit" class="btn" id="editBtn" style="background:' + s.color + '">حفظ التعديل</button>' +
+        '<button type="button" class="btn gray" onclick="showList()">رجوع للسجلات</button></div></form>';
+      window.scrollTo(0, 0);
+      $('editForm').onsubmit = function (e) {
+        e.preventDefault();
+        var f = this, b = $('editBtn'), data = {}, key = s.key;
+        s.fields.forEach(function (fl) { data[fl.key] = f.elements[fl.key].value; });
+        b.disabled = true; b.textContent = 'جاري الحفظ...';
+        api('updateRecord', [key, row, data, r.check], function (m) { toast(m); delete cache[key]; addToLists(key, data); if (current && current.key === key) showList(); },
+          function (e) { toast('⚠️ ' + e.message); b.disabled = false; b.textContent = 'حفظ التعديل'; });
+      };
+    }
+
+    function showFollow(row) {
+      var r = ROWMAP[row], s = current; if (!r) return refreshList();
+      $('sec-body').innerHTML = '<div class="note"><b>📝 متابعة جديدة على: ' + esc(recTitle(r)) + '</b>' + historyHtml(r) + '</div>' +
+        '<form id="followForm"><label for="f-note">اكتب اللي حصل (تطور، إجراء جديد، نتيجة…)</label>' +
+        '<textarea id="f-note" name="note" rows="4" required></textarea>' +
+        '<div class="actions"><button type="submit" class="btn" id="followBtn" style="background:' + s.color + '">إضافة المتابعة</button>' +
+        '<button type="button" class="btn gray" onclick="showEdit(' + row + ')">✏️ تعديل الخانات</button>' +
+        '<button type="button" class="btn gray" onclick="showList()">رجوع</button></div></form>' +
+        '<p class="muted">المتابعة بتتضاف تحت اللي قبلها بالتاريخ واسمك، ومش بتمسح أي حاجة.</p>';
+      window.scrollTo(0, 0);
+      $('f-note').focus();
+      $('followForm').onsubmit = function (e) {
+        e.preventDefault();
+        var b = $('followBtn'), key = s.key;
+        b.disabled = true; b.textContent = 'جاري الحفظ...';
+        api('addFollowUp', [key, row, this.note.value, r.check], function (m) { toast(m); delete cache[key]; if (current && current.key === key) showList(); },
+          function (e) { toast('⚠️ ' + e.message); b.disabled = false; b.textContent = 'إضافة المتابعة'; });
+      };
+    }
+
+    
+    function openActivity() {
+      current = null;
+      $('app-content').innerHTML = '<div class="panel"><div class="bar"><button class="back" onclick="goHome()">→ الرئيسية</button><h2>🛡️ سجل النشاط</h2>' +
+        '<button class="btn small" style="margin-right:auto;background:#2d3436" onclick="openActivity()">تحديث ↻</button></div>' +
+        '<div id="actBody"><div class="loading">جاري التحميل...</div></div></div>';
+      window.scrollTo(0, 0);
+      api('getActivity', [], function (res) {
+        if (!res.rows.length) { $('actBody').innerHTML = '<div class="empty">لسه مفيش نشاط متسجّل.</div>'; return; }
+        var h = '<div class="bar"><input class="search" placeholder="🔍 بحث بالاسم أو العملية..." oninput="filterRows(this.value)"><span class="muted">آخر ' + res.rows.length + ' عملية</span></div>' +
+          '<div class="tbl-wrap"><table><thead><tr>' + res.headers.map(function (x) { return '<th style="background:#2d3436">' + esc(x) + '</th>'; }).join('') + '</tr></thead><tbody id="rows">';
+        res.rows.forEach(function (r) { h += '<tr>' + r.map(function (v) { return '<td>' + esc(v) + '</td>'; }).join('') + '</tr>'; });
+        $('actBody').innerHTML = h + '</tbody></table></div>';
+      });
+    }
+
+    
+    var LISTS = { educators: [], children: [] };
+    function fillLists() {
+      $('dl-educators').innerHTML = LISTS.educators.map(function (n) { return '<option value="' + esc(n) + '">'; }).join('');
+      $('dl-children').innerHTML = LISTS.children.map(function (n) { return '<option value="' + esc(n) + '">'; }).join('');
+    }
+    function addToLists(key, data) {
+      sec(key).fields.forEach(function (f) {
+        var v = (data[f.key] || '').trim(), arr = f.type === 'educator' ? LISTS.educators : f.type === 'child' ? LISTS.children : null;
+        if (arr && v && arr.indexOf(v) < 0) arr.push(v);
+      });
+      fillLists();
+    }
+
+    
+    function openUsers() {
+      current = null;
+      $('app-content').innerHTML = '<div class="panel"><div class="bar"><button class="back" onclick="goHome()">→ الرئيسية</button><h2>👥 المستخدمين والصلاحيات</h2></div>' +
+        '<div id="usersBody"><div class="loading">جاري التحميل...</div></div></div>';
+      window.scrollTo(0, 0);
+      api('listUsers', [], renderUsers);
+    }
+
+    function renderUsers(res) {
+      var h = '<h3 style="margin-top:0">إضافة مستخدم</h3><form id="userForm"><div class="fgrid">' +
+        '<div><label>الاسم <span class="req">*</span></label><input name="name" required></div>' +
+        '<div><label>الدور <span class="req">*</span></label><select name="role">' + res.roles.map(function (r) { return '<option value="' + r.key + '">' + esc(r.label) + '</option>'; }).join('') + '</select></div>' +
+        '<div><label>اسم المستخدم (إنجليزي) <span class="req">*</span></label><input name="username" required autocomplete="off"></div>' +
+        '<div><label>كلمة المرور (6 على الأقل) <span class="req">*</span></label><input name="password" required autocomplete="new-password"></div>' +
+        '</div><div class="actions"><button class="btn" id="addUserBtn" type="submit">إضافة</button></div></form>' +
+        '<p class="muted">ابعت لكل شخص اسم المستخدم وكلمة المرور، ويقدر يغيّر كلمة المرور بعد ما يدخل.</p>' +
+        '<h3>الحسابات (' + res.users.length + ')</h3><div class="tbl-wrap"><table><thead><tr>' +
+        ['الاسم', 'اسم المستخدم', 'الدور', 'الحالة', 'تاريخ الإضافة', ''].map(function (x) { return '<th style="background:#636e72">' + x + '</th>'; }).join('') +
+        '</tr></thead><tbody>';
+      res.users.forEach(function (u) {
+        h += '<tr class="' + (u.active ? '' : 'off') + '"><td>' + esc(u.name) + '</td><td>' + esc(u.username) + '</td><td>' + esc(u.roleLabel) + '</td>' +
+          '<td><span class="pill ' + (u.active ? 'closed' : 'open') + '">' + (u.active ? 'مفعّل' : 'معطّل') + '</span></td><td>' + esc(u.added) + '</td>' +
+          '<td style="white-space:nowrap"><button class="btn small gray" onclick="toggleUser(' + u.row + ',' + !u.active + ')">' + (u.active ? 'تعطيل' : 'تفعيل') + '</button> ' +
+          '<button class="btn small" onclick="resetPw(' + u.row + ',\'' + esc(u.name).replace(/'/g, '') + '\')">كلمة مرور جديدة</button></td></tr>';
+      });
+      h += '</tbody></table></div>';
+      $('usersBody').innerHTML = h;
+      $('userForm').onsubmit = function (e) {
+        e.preventDefault();
+        var f = this, b = $('addUserBtn');
+        b.disabled = true; b.textContent = 'جاري الإضافة...';
+        api('addUser', [{ name: f.name.value, username: f.username.value, password: f.password.value, role: f.role.value }],
+          function (m) { toast(m); api('listUsers', [], renderUsers); },
+          function (e) { toast('⚠️ ' + e.message); b.disabled = false; b.textContent = 'إضافة'; });
+      };
+    }
+
+    function toggleUser(row, active) { api('setUserActive', [row, active], function (m) { toast(m); api('listUsers', [], renderUsers); }); }
+    function resetPw(row, name) {
+      var pw = prompt('كلمة المرور الجديدة لـ ' + name + ' (6 على الأقل):');
+      if (pw) api('resetUserPassword', [row, pw], function (m) { toast(m); });
+    }
+
+    
+    function openReport() {
+      current = null;
+      var now = new Date(), opts = '';
+      for (var i = 0; i < 12; i++) {
+        var d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        opts += '<option value="' + d.getFullYear() + '-' + (d.getMonth() + 1) + '">' + d.toLocaleDateString('ar-EG', { month: 'long', year: 'numeric' }) + '</option>';
+      }
+      $('app-content').innerHTML = '<div class="panel"><div class="bar"><button class="back" onclick="goHome()">→ الرئيسية</button><h2>📊 التقرير الشهري</h2></div>' +
+        '<div class="bar"><select id="monthSel" style="max-width:220px" onchange="loadReport()">' + opts + '</select>' +
+        '<button class="btn" id="pdfBtn" onclick="downloadPdf()">⬇️ تحميل PDF</button>' +
+        '<button class="btn green" onclick="printReport()">🖨️ طباعة</button></div>' +
+        '<div id="reportStats"></div><iframe id="reportFrame"></iframe></div>';
+      window.scrollTo(0, 0);
+      loadReport();
+    }
+
+    function selYM() { var p = $('monthSel').value.split('-'); return [+p[0], +p[1]]; }
+
+    function loadReport() {
+      var ym = selYM();
+      $('reportStats').innerHTML = '<div class="loading">جاري تجهيز التقرير...</div>';
+      api('getMonthlyReport', ym, function (r) {
+        var h = '<div class="stats"><div class="stat"><b style="color:#2d3436">' + r.total + '</b><span>إجمالي السجلات</span></div>';
+        r.sections.forEach(function (s) { h += '<div class="stat"><b style="color:' + s.color + '">' + s.count + '</b><span>' + s.icon + ' ' + esc(s.title) + '</span></div>'; });
+        $('reportStats').innerHTML = h + '</div>';
+      });
+      api('getReportHtml', ym, function (html) { $('reportFrame').srcdoc = html; });
+    }
+
+    function printReport() {
+      var f = $('reportFrame');
+      try { f.contentWindow.focus(); f.contentWindow.print(); } catch (e) { toast('الطباعة مش متاحة هنا، استخدم تحميل PDF'); }
+    }
+
+    function downloadPdf() {
+      var btn = $('pdfBtn'), reset = function () { btn.disabled = false; btn.textContent = '⬇️ تحميل PDF'; };
+      btn.disabled = true; btn.textContent = 'جاري التجهيز...';
+      api('makeReportPdf', selYM(), function (res) {
+        var a = document.createElement('a');
+        a.href = 'data:application/pdf;base64,' + res.b64; a.download = res.name;
+        document.body.appendChild(a); a.click(); a.remove(); reset();
+      }, function (e) { toast('⚠️ ' + e.message); reset(); });
+    }
+
+    
+    startApp();
+  </script>
+</body>
+</html>
