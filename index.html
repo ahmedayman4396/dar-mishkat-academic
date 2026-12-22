@@ -77,6 +77,27 @@
     .note b { display: block; margin-bottom: 6px; }
     .history { white-space: pre-wrap; font-size: 13px; color: #555; background: #fafcfc; border: 1px solid var(--line); border-radius: 8px; padding: 10px; max-height: 260px; overflow-y: auto; margin-top: 8px; }
     .editbar { background: #fff8e6; border: 1px solid #f5d58a; color: #7a5a00; border-radius: 8px; padding: 8px 12px; margin-bottom: 14px; font-size: 14px; }
+    .vsec { border: 1px solid var(--line); border-top: 4px solid var(--c); border-radius: 10px; padding: 14px; margin-top: 18px; }
+    .vsec h3 { margin: 0 0 6px; color: var(--c); font-size: 18px; }
+    .vsec h3 small { color: var(--muted); font-weight: normal; font-size: 13px; }
+    .vitem { padding: 12px 0; border-top: 1px solid var(--line); }
+    .vitem small { color: var(--muted); }
+    .vscore { display: flex; gap: 6px; margin: 8px 0 4px; }
+    .vscore button { flex: 1; min-width: 0; padding: 9px 2px; border: 2px solid var(--v); color: var(--v); background: #fff; border-radius: 8px; font-family: inherit; font-size: 15px; font-weight: bold; cursor: pointer; }
+    .vscore button.on { background: var(--v); color: #fff; }
+    .vdesc { font-size: 13px; color: var(--muted); min-height: 18px; }
+    .vmissing { background: #fff4e5; border-radius: 8px; padding-right: 8px; padding-left: 8px; }
+    .chips { display: flex; gap: 8px; flex-wrap: wrap; }
+    .chip { padding: 9px 16px; border-radius: 20px; border: 1px solid #ccc; background: #fff; font-family: inherit; font-size: 14px; cursor: pointer; }
+    .chip.on { background: #16a085; border-color: #16a085; color: #fff; font-weight: bold; }
+    .vcard { border: 1px solid var(--line); border-right: 4px solid #16a085; border-radius: 10px; padding: 14px; margin-bottom: 10px; }
+    .vcard b { font-size: 16px; }
+    .vcard .m { color: #555; font-size: 14px; margin: 4px 0 10px; line-height: 1.8; }
+    .vbig { display: inline-block; background: #e8f6f3; color: #0e6655; border-radius: 8px; padding: 2px 10px; font-weight: bold; font-size: 14px; }
+    .vline { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; padding: 7px 0; border-top: 1px solid var(--line); }
+    .vline .pill { color: #fff; }
+    .vstep { border: 1px solid var(--line); border-radius: 10px; padding: 10px; margin-bottom: 8px; display: grid; gap: 6px; }
+    .vtext { white-space: pre-wrap; margin: 4px 0 14px; }
     @media (max-width: 640px) { .fgrid { grid-template-columns: 1fr; } .logo-img { height: 54px; } .nav-title { font-size: 15px; } }
   </style>
 </head>
@@ -99,7 +120,7 @@
   <datalist id="dl-children"></datalist>
 
   <script>
-    var SECTIONS = [{"key":"educators","title":"متابعة وتطوير المربين","icon":"🧑‍🏫","color":"#008ccf","desc":"خطط التطوير، الدورة الثلاثية، وملاحظات الأداء.","nameKey":"educatorName","fields":[{"key":"educatorName","label":"اسم المربي","type":"educator","required":true},{"key":"obsDate","label":"تاريخ الملاحظة","type":"date","required":true},{"key":"strengths","label":"نقاط القوة","type":"textarea"},{"key":"improvements","label":"نقاط التحسين","type":"textarea"},{"key":"goal","label":"الهدف المطلوب وخطة التطوير","type":"textarea","required":true},{"key":"stage","label":"المرحلة الحالية","type":"select","options":["متابعة 1","متابعة 2","متابعة 3"]},{"key":"result","label":"نتيجة المتابعة","type":"textarea"},{"key":"recommendation","label":"التوصية النهائية","type":"textarea"}]},{"key":"quran","title":"خُلُق القرآن","icon":"📖","color":"#8fb22a","desc":"خطط التطوير للأطفال ومتابعة تقدمهم.","nameKey":"child","fields":[{"key":"child","label":"اسم الطفل","type":"child","required":true},{"key":"skill","label":"الجانب / المهارة المطلوبة","type":"text","required":true},{"key":"currentLevel","label":"المستوى الحالي","type":"text"},{"key":"goal","label":"الهدف المطلوب","type":"textarea","required":true},{"key":"plan","label":"خطة التطوير والأنشطة","type":"textarea"},{"key":"duration","label":"مدة الخطة","type":"text","placeholder":"مثلاً: 4 أسابيع"},{"key":"owner","label":"المسؤول عن التنفيذ","type":"educator"},{"key":"result","label":"نتيجة المتابعة","type":"textarea"},{"key":"finalEval","label":"التقييم النهائي (هل يحتاج خطة أخرى؟)","type":"select","options":["لم يُقيَّم بعد","لا يحتاج — تم تحقيق الهدف","يحتاج خطة أخرى"]}]},{"key":"behavior","title":"تعديل السلوك","icon":"🌱","color":"#f39c12","desc":"متابعة التحديات السلوكية للأطفال والإجراءات.","nameKey":"child","fields":[{"key":"child","label":"اسم الطفل","type":"child","required":true},{"key":"target","label":"السلوك المستهدف","type":"text","required":true},{"key":"date","label":"تاريخ المتابعة","type":"date","required":true},{"key":"improvement","label":"التقييم (مدى التحسن)","type":"select","options":["تحسن كبير","تحسن ملحوظ","تحسن بسيط","لا يوجد تحسن","تراجع"]},{"key":"nextAction","label":"الإجراء التالي","type":"textarea"},{"key":"duration","label":"مدة الخطة","type":"text","placeholder":"مثلاً: أسبوعين"}]},{"key":"complaints","title":"الشكاوى الأكاديمية","icon":"📩","color":"#e74c3c","desc":"شكاوى أولياء الأمور والحالات المفتوحة.","nameKey":"subject","fields":[{"key":"date","label":"تاريخ الحالة","type":"date","required":true},{"key":"subject","label":"الموضوع باختصار","type":"textarea","required":true},{"key":"action","label":"الإجراء الأكاديمي المتخذ","type":"textarea"},{"key":"owner","label":"المسؤول عن المتابعة","type":"educator"},{"key":"status","label":"حالة الشكوى","type":"select","options":["مفتوح","مغلق"]},{"key":"result","label":"النتيجة النهائية","type":"textarea"}]},{"key":"training","title":"التدريب المهني","icon":"🎓","color":"#6c5ce7","desc":"خطة التدريبات، الحضور، وقياس الأثر.","nameKey":"topic","fields":[{"key":"date","label":"تاريخ التدريب","type":"date","required":true},{"key":"topic","label":"موضوع التدريب وأهدافه","type":"textarea","required":true},{"key":"attendees","label":"أسماء الحضور","type":"textarea","placeholder":"اكتب الأسماء مفصولة بفاصلة"},{"key":"application","label":"متابعة التطبيق العملي","type":"textarea"},{"key":"impact","label":"قياس أثر التدريب في العمل","type":"textarea"}]}];
+    var SECTIONS = [{"key":"educators","title":"متابعة وتطوير المربين","icon":"🧑‍🏫","color":"#008ccf","desc":"خطط التطوير، الدورة الثلاثية، وملاحظات الأداء.","nameKey":"educatorName","fields":[{"key":"educatorName","label":"اسم المربي","type":"educator","required":true},{"key":"obsDate","label":"تاريخ الملاحظة","type":"date","required":true},{"key":"strengths","label":"نقاط القوة","type":"textarea"},{"key":"improvements","label":"نقاط التحسين","type":"textarea"},{"key":"goal","label":"الهدف المطلوب وخطة التطوير","type":"textarea","required":true},{"key":"stage","label":"المرحلة الحالية","type":"select","options":["متابعة 1","متابعة 2","متابعة 3"]},{"key":"result","label":"نتيجة المتابعة","type":"textarea"},{"key":"recommendation","label":"التوصية النهائية","type":"textarea"}]},{"key":"visits","title":"الزيارات الصفية","icon":"🏫","color":"#16a085","desc":"استمارة زيارة الفصل: البيئة والطلاب والمربي، بالتاريخ والتفاصيل.","nameKey":"coach","visit":{"kinds":["رسمية","دعم صفي","متابعة"],"scale":[[4,"متميز","الممارسة واضحة ومتقنة وتظهر بفعالية"],[3,"جيد","الممارسة متحققة بالمستوى المتوقع"],[2,"نام","الممارسة متحققة جزئيًا وتحتاج إلى تحسين"],[1,"يحتاج إلى دعم","الممارسة غائبة أو غير فعالة رغم وجود فرصة مناسبة"],["NO","لم تتم ملاحظته","لم تتوفر فرصة كافية للملاحظة"]],"sections":[{"key":"env","avg":"envAvg","name":"أولًا: البيئة الصفية","color":"#5a9e3a","items":[["e1","استخدام مصادر التعلم","حسية / قرآنية / فيديو ..."],["e2","تنظيم الطاولات","يدعم التفاعل والأنشطة"],["e3","مرونة الحركة","إمكانية تنوع أماكن العمل"],["e4","مخرجات الطلاب على الحوائط","أعمال تعكس تعلمهم"],["e5","وضوح المساحات","سهلة الاستخدام"],["e6","سهولة الوصول للأدوات","يستخدمها الطلاب باستقلالية"],["e7","تنظيم الخامات","منظمة وسهلة إعادتها"],["e8","سلامة البيئة","آمنة ومناسبة لأعمار الطلاب"],["e9","دعم الاستقلالية","البيئة تسمح باختيار الأدوات وتنفيذ المهام"]]},{"key":"stu","avg":"stuAvg","name":"ثانيًا: الطلاب","color":"#1f88c9","items":[["s1","الاندماج","انتباه، اهتمام، مبادرة"],["s2","الاستفسار وطرح الأسئلة","طرح أسئلة واستكشاف"],["s3","الحركة","مناسبة وتدعم النشاط"],["s4","التفاعل بين الطلاب","تعاون ومناقشة إيجابية"],["s5","الاستقلالية","محاولة الحل قبل طلب المساعدة"],["s6","احترام الآخرين","استماع واحترام الآراء المختلفة"],["s7","تحمل المسؤولية","الالتزام بالأدوات والمهام"],["s8","الاستجابة للتحديات","محاولة متكررة والاستفادة من التوجيه"]]},{"key":"coach","avg":"coachAvg","name":"ثالثًا: المربي","color":"#e07b22","items":[["c1","التواصل والحضور","نبرة الصوت، توزيع النظرات، الحضور الفعال"],["c2","إتاحة المشاركة","فرص متوازنة وتشجيع التعبير"],["c3","تعزيز الانضباط","أساليب إيجابية واحترام الطلاب"],["c4","وضوح التعليمات","واضحة ومحددة ومتدرجة"],["c5","تقديم الدعم","مناسب ويشجع الاستقلالية"],["c6","جودة الأسئلة","مفتوحة وتشجع التفكير"],["c7","مراعاة الفروق الفردية","تعديل الدعم حسب احتياج الطلاب"],["c8","التحقق من التعلم","أسئلة، ملاحظة، مخرجات"],["c9","التفاعل العاطفي","بيئة آمنة ومحفزة"],["c10","إدارة الوقت","توزيع مناسب للأنشطة"]]}]},"fields":[{"key":"coach","label":"اسم المربي","type":"educator","required":true},{"key":"visitDate","label":"تاريخ الزيارة","type":"date","required":true},{"key":"kind","label":"نوع الزيارة","type":"select","required":true,"options":["رسمية","دعم صفي","متابعة"]},{"key":"group","label":"المجموعة / الفصل","type":"text"},{"key":"stage","label":"الصف / المرحلة","type":"text"},{"key":"topic","label":"الموضوع / النشاط","type":"text"},{"key":"nStudents","label":"عدد الطلاب","type":"text"},{"key":"time","label":"وقت الزيارة","type":"text"},{"key":"envAvg","label":"متوسط البيئة الصفية (من 4)","type":"text"},{"key":"stuAvg","label":"متوسط الطلاب (من 4)","type":"text"},{"key":"coachAvg","label":"متوسط المربي (من 4)","type":"text"},{"key":"avg","label":"المتوسط العام (من 4)","type":"text"},{"key":"summary","label":"الملخص العام","type":"textarea"},{"key":"strengths","label":"نقاط القوة","type":"textarea"},{"key":"improve","label":"أولويات التحسين","type":"textarea"},{"key":"plan","label":"خطوات التطوير والدعم","type":"textarea"},{"key":"followDate","label":"موعد المتابعة","type":"date"},{"key":"scores","label":"درجات البنود (تفاصيل)","type":"textarea"}]},{"key":"quran","title":"خُلُق القرآن","icon":"📖","color":"#8fb22a","desc":"خطط التطوير للأطفال ومتابعة تقدمهم.","nameKey":"child","fields":[{"key":"child","label":"اسم الطفل","type":"child","required":true},{"key":"skill","label":"الجانب / المهارة المطلوبة","type":"text","required":true},{"key":"currentLevel","label":"المستوى الحالي","type":"text"},{"key":"goal","label":"الهدف المطلوب","type":"textarea","required":true},{"key":"plan","label":"خطة التطوير والأنشطة","type":"textarea"},{"key":"duration","label":"مدة الخطة","type":"text","placeholder":"مثلاً: 4 أسابيع"},{"key":"owner","label":"المسؤول عن التنفيذ","type":"educator"},{"key":"result","label":"نتيجة المتابعة","type":"textarea"},{"key":"finalEval","label":"التقييم النهائي (هل يحتاج خطة أخرى؟)","type":"select","options":["لم يُقيَّم بعد","لا يحتاج — تم تحقيق الهدف","يحتاج خطة أخرى"]}]},{"key":"behavior","title":"تعديل السلوك","icon":"🌱","color":"#f39c12","desc":"متابعة التحديات السلوكية للأطفال والإجراءات.","nameKey":"child","fields":[{"key":"child","label":"اسم الطفل","type":"child","required":true},{"key":"target","label":"السلوك المستهدف","type":"text","required":true},{"key":"date","label":"تاريخ المتابعة","type":"date","required":true},{"key":"improvement","label":"التقييم (مدى التحسن)","type":"select","options":["تحسن كبير","تحسن ملحوظ","تحسن بسيط","لا يوجد تحسن","تراجع"]},{"key":"nextAction","label":"الإجراء التالي","type":"textarea"},{"key":"duration","label":"مدة الخطة","type":"text","placeholder":"مثلاً: أسبوعين"}]},{"key":"complaints","title":"الشكاوى الأكاديمية","icon":"📩","color":"#e74c3c","desc":"شكاوى أولياء الأمور والحالات المفتوحة.","nameKey":"subject","fields":[{"key":"date","label":"تاريخ الحالة","type":"date","required":true},{"key":"subject","label":"الموضوع باختصار","type":"textarea","required":true},{"key":"action","label":"الإجراء الأكاديمي المتخذ","type":"textarea"},{"key":"owner","label":"المسؤول عن المتابعة","type":"educator"},{"key":"status","label":"حالة الشكوى","type":"select","options":["مفتوح","مغلق"]},{"key":"result","label":"النتيجة النهائية","type":"textarea"}]},{"key":"training","title":"التدريب المهني","icon":"🎓","color":"#6c5ce7","desc":"خطة التدريبات، الحضور، وقياس الأثر.","nameKey":"topic","fields":[{"key":"date","label":"تاريخ التدريب","type":"date","required":true},{"key":"topic","label":"موضوع التدريب وأهدافه","type":"textarea","required":true},{"key":"attendees","label":"أسماء الحضور","type":"textarea","placeholder":"اكتب الأسماء مفصولة بفاصلة"},{"key":"application","label":"متابعة التطبيق العملي","type":"textarea"},{"key":"impact","label":"قياس أثر التدريب في العمل","type":"textarea"}]}];
     var current = null;   
     var cache = {};       
     var TOKEN = null, ME = null;
@@ -272,6 +293,7 @@
 
     function showForm() {
       setTab('new');
+      if (current.visit) return visitForm(null);
       var s = current;
       $('sec-body').innerHTML = '<form id="recForm" onsubmit="event.preventDefault(); submitRecord();"><div class="fgrid">' +
         s.fields.map(fieldHtml).join('') + '</div><div class="actions">' +
@@ -302,6 +324,7 @@
     function renderList(res) {
       var s = current;
       if (!res.rows.length) { $('sec-body').innerHTML = '<div class="empty">لسه مفيش سجلات في القسم ده.' + (ME.perms.add ? ' ابدأ من "إضافة جديد".' : '') + '</div>'; return; }
+      if (s.visit) return visitList(res);
       var isComp = s.key === 'complaints', canStatus = isComp && ME.perms.status, canEdit = ME.perms.add;
       var statusIdx = isComp ? s.fields.map(function (f) { return f.key; }).indexOf('status') : -1;
       var logIdx = s.fields.length + 2;
@@ -357,6 +380,7 @@
 
     function showEdit(row) {
       var r = ROWMAP[row], s = current; if (!r) return refreshList();
+      if (s.visit) return visitForm(r);
       $('sec-body').innerHTML = '<div class="editbar">✏️ بتعدّل السجل: <b>' + esc(recTitle(r)) + '</b> — التعديل هيتسجّل باسمك في خانة المتابعات.</div>' +
         '<form id="editForm"><div class="fgrid">' + s.fields.map(function (f, i) { return fieldHtml(f, r.vals[i]); }).join('') + '</div>' +
         '<div class="actions"><button type="submit" class="btn" id="editBtn" style="background:' + s.color + '">حفظ التعديل</button>' +
@@ -393,6 +417,116 @@
     }
 
     
+    // ------------------------------------------------ الزيارات الصفية
+    var VCOL = { 4: '#2e9e4f', 3: '#1f88c9', 2: '#d99a00', 1: '#d64541', NO: '#7f8c8d' };
+    var VSC = {}, VKIND = '', VEDIT = null;
+    function vget(r, key) { return r.vals[current.fields.map(function (f) { return f.key; }).indexOf(key)] || ''; }
+    function vparse(r) { try { return JSON.parse(vget(r, 'scores')) || {}; } catch (e) { return {}; } }
+    function vscale(v) { return current.visit.scale.filter(function (x) { return String(x[0]) === String(v); })[0]; }
+    function vavg(sec) {
+      var xs = sec.items.map(function (it) { return (VSC[it[0]] || {}).v; }).filter(function (v) { return typeof v === 'number'; });
+      return xs.length ? Math.round(xs.reduce(function (a, b) { return a + b; }, 0) / xs.length * 100) / 100 : '';
+    }
+
+    function visitForm(r) {
+      var V = current.visit, g = function (k) { return r ? vget(r, k) : ''; };
+      VEDIT = r; VSC = r ? vparse(r) : {}; VKIND = g('kind');
+      var tm = String(g('time')).match(/\d{2}:\d{2}/g) || [], hasTo = /إلى/.test(g('time'));
+      var from = /من/.test(g('time')) ? (tm[0] || '') : '', to = hasTo ? tm[tm.length - 1] : '';
+      var lines = function (k) { return String(g(k)).split('\n'); };
+      var plan = lines('plan').map(function (l) { var p = l.split(' | '); return { a: p[0] || '', s: (p[1] || '').replace(/^الدعم: /, ''), d: ((p[2] || '').match(/\d{4}-\d{2}-\d{2}/) || [''])[0] }; });
+      var inp = function (id, label, val, type, extra) { return '<div><label for="' + id + '">' + label + '</label><input id="' + id + '" type="' + (type || 'text') + '" value="' + esc(val) + '" ' + (extra || '') + '></div>'; };
+      var three = function (cls, k) { return [0, 1, 2].map(function (i) { return '<input class="' + cls + '" maxlength="300" aria-label="' + (i + 1) + '" placeholder="' + (i + 1) + '." value="' + esc(lines(k)[i] || '') + '" style="margin-bottom:6px">'; }).join(''); };
+      var h = (r ? '<div class="editbar">✏️ بتعدّل زيارة: <b>' + esc(g('coach')) + '</b> — التعديل هيتسجّل باسمك في خانة المتابعات.</div>' : '') +
+        '<form id="visitF"><div class="fgrid">' +
+        inp('v-coach', 'اسم المربي <span class="req">*</span>', g('coach'), 'text', 'required list="dl-educators" placeholder="اكتب أو اختار من القائمة"') +
+        inp('v-date', 'تاريخ الزيارة <span class="req">*</span>', r ? g('visitDate') : todayStr(), 'date', 'required') +
+        '<div class="wide"><label>نوع الزيارة <span class="req">*</span></label><div class="chips">' + V.kinds.map(function (k) { return '<button type="button" class="chip' + (k === VKIND ? ' on' : '') + '" onclick="vkind(this)">' + esc(k) + '</button>'; }).join('') + '</div></div>' +
+        inp('v-group', 'المجموعة / الفصل', g('group')) + inp('v-stage', 'الصف / المرحلة', g('stage')) +
+        inp('v-topic', 'الموضوع / النشاط', g('topic')) + inp('v-n', 'عدد الطلاب', g('nStudents'), 'number', 'min="0"') +
+        inp('v-from', 'وقت الزيارة من', from, 'time') + inp('v-to', 'إلى', to, 'time') + '</div>' +
+        '<div class="note" style="margin-top:16px"><b>مقياس التقييم</b>' + V.scale.map(function (x) { return '<div style="font-size:13px"><b style="display:inline;color:' + VCOL[x[0]] + '">' + (x[0] === 'NO' ? 'N/O' : x[0]) + ' ' + esc(x[1]) + '</b> — ' + esc(x[2]) + '</div>'; }).join('') + '</div>';
+      V.sections.forEach(function (sec) {
+        var a = vavg(sec);
+        h += '<div class="vsec" style="--c:' + sec.color + '"><h3>' + esc(sec.name) + ' <small id="va-' + sec.key + '">' + (a === '' ? '' : '• المتوسط ' + a + ' من 4') + '</small></h3>' + sec.items.map(function (it, i) {
+          var x = VSC[it[0]] || {}, sc = vscale(x.v);
+          return '<div class="vitem" id="vi-' + it[0] + '"><b>' + (i + 1) + '. ' + esc(it[1]) + '</b> <small>(' + esc(it[2]) + ')</small><div class="vscore">' +
+            ['NO', 1, 2, 3, 4].map(function (v) { return '<button type="button" style="--v:' + VCOL[v] + '" class="' + (String(x.v) === String(v) ? 'on' : '') + '" aria-label="' + esc(it[1] + ': ' + vscale(v)[1]) + '" onclick="vpick(this,\'' + it[0] + '\',\'' + v + '\')">' + (v === 'NO' ? 'N/O' : v) + '</button>'; }).join('') +
+            '</div><div class="vdesc" id="vd-' + it[0] + '">' + (sc ? esc(sc[1] + ' — ' + sc[2]) : '') + '</div>' +
+            '<input data-vn="' + it[0] + '" maxlength="300" aria-label="ملاحظات ' + esc(it[1]) + '" placeholder="ملاحظات وأدلة من الزيارة (اختياري)" value="' + esc(x.n || '') + '"></div>'; }).join('') + '</div>';
+      });
+      h += '<div class="vsec" style="--c:#16a085"><h3>الملخص وخطة الدعم</h3><label for="v-sum">الملخص العام</label><textarea id="v-sum" rows="4">' + esc(g('summary')) + '</textarea>' +
+        '<label style="margin-top:14px">⭐ نقاط القوة</label>' + three('v-str', 'strengths') + '<label style="margin-top:8px">📈 أولويات التحسين</label>' + three('v-imp', 'improve') +
+        '<label style="margin-top:8px">⚙️ خطوات التطوير والدعم</label>' + [0, 1, 2].map(function (i) { var p = plan[i] || { a: '', s: '', d: '' };
+          return '<div class="vstep"><input class="v-pa" maxlength="200" aria-label="الإجراء المقترح ' + (i + 1) + '" placeholder="' + (i + 1) + '. الإجراء المقترح" value="' + esc(p.a) + '"><input class="v-ps" maxlength="200" aria-label="الدعم المطلوب ' + (i + 1) + '" placeholder="الدعم المطلوب" value="' + esc(p.s) + '"><label style="margin:0;font-size:13px">موعد المتابعة<input class="v-pd" type="date" value="' + esc(p.d) + '"></label></div>'; }).join('') + '</div>' +
+        '<div class="actions"><button type="submit" class="btn" id="vBtn" style="background:' + current.color + '">' + (r ? 'حفظ التعديل' : 'حفظ الزيارة') + '</button>' +
+        '<button type="button" class="btn gray" onclick="' + (r ? 'showList()' : 'goHome()') + '">' + (r ? 'رجوع للسجلات' : 'إلغاء') + '</button></div></form>';
+      $('sec-body').innerHTML = h; window.scrollTo(0, 0);
+      $('visitF').onsubmit = function (e) { e.preventDefault(); visitSave(); };
+    }
+
+    function vkind(b) { VKIND = b.textContent; Array.prototype.forEach.call(b.parentNode.children, function (x) { x.className = 'chip' + (x === b ? ' on' : ''); }); }
+    function vpick(b, k, v) {
+      var o = VSC[k] = VSC[k] || {}; o.v = v === 'NO' ? 'NO' : Number(v);
+      Array.prototype.forEach.call(b.parentNode.children, function (x) { x.className = x === b ? 'on' : ''; });
+      var sc = vscale(v); $('vd-' + k).textContent = sc[1] + ' — ' + sc[2]; $('vi-' + k).className = 'vitem';
+      current.visit.sections.forEach(function (s) { var a = vavg(s); $('va-' + s.key).textContent = a === '' ? '' : '• المتوسط ' + a + ' من 4'; });
+    }
+
+    function visitSave() {
+      var key = current.key, f = $('visitF'), r = VEDIT, clean = function (s) { return String(s || '').replace(/[|\n]/g, ' ').trim(); };
+      if (!VKIND) { toast('⚠️ اختار نوع الزيارة'); f.querySelector('.chips').scrollIntoView({ block: 'center' }); return; }
+      Array.prototype.forEach.call(f.querySelectorAll('[data-vn]'), function (e) { var o = VSC[e.dataset.vn] = VSC[e.dataset.vn] || {}; o.n = e.value.trim(); });
+      var miss = [];
+      current.visit.sections.forEach(function (s) { s.items.forEach(function (it) { var bad = (VSC[it[0]] || {}).v === undefined; $('vi-' + it[0]).className = 'vitem' + (bad ? ' vmissing' : ''); if (bad) miss.push(it); }); });
+      if (miss.length) { toast('⚠️ ناقص ' + miss.length + ' بند، اختار درجة أو N/O'); $('vi-' + miss[0][0]).scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+      var col = function (c) { return Array.prototype.map.call(f.querySelectorAll(c), function (e) { return clean(e.value); }); };
+      var pa = col('.v-pa'), ps = col('.v-ps'), pd = col('.v-pd');
+      var plan = [0, 1, 2].filter(function (i) { return pa[i] || ps[i]; }).map(function (i) { return pa[i] + ' | الدعم: ' + (ps[i] || '—') + (pd[i] ? ' | المتابعة: ' + pd[i] : ''); });
+      var dates = [0, 1, 2].filter(function (i) { return pd[i] && (pa[i] || ps[i]); }).map(function (i) { return pd[i]; }).sort();
+      var fr = $('v-from').value, to = $('v-to').value;
+      var data = { coach: $('v-coach').value, visitDate: $('v-date').value, kind: VKIND, group: $('v-group').value, stage: $('v-stage').value, topic: $('v-topic').value, nStudents: $('v-n').value,
+        time: ((fr ? 'من ' + fr : '') + (to ? ' إلى ' + to : '')).trim(), summary: $('v-sum').value, strengths: col('.v-str').filter(Boolean).join('\n'), improve: col('.v-imp').filter(Boolean).join('\n'),
+        plan: plan.join('\n'), followDate: dates[0] || '', scores: JSON.stringify(VSC) };
+      var b = $('vBtn'), label = b.textContent; b.disabled = true; b.textContent = 'جاري الحفظ...';
+      var ok = function (m) { toast(m); delete cache[key]; addToLists(key, data); if (current && current.key === key) showList(); };
+      var no = function (e) { toast('⚠️ ما اتحفظش: ' + e.message); b.disabled = false; b.textContent = label; };
+      if (r) api('updateRecord', [key, r.row, data, r.check], ok, no); else api('saveRecord', [key, data], ok, no);
+    }
+
+    function visitList(res) {
+      ROWMAP = {}; res.rows.forEach(function (r) { ROWMAP[r.row] = r; });
+      var list = res.rows.slice().sort(function (a, b) { var x = vget(a, 'visitDate'), y = vget(b, 'visitDate'); return x < y ? 1 : x > y ? -1 : b.row - a.row; });
+      var h = '<div class="bar"><input class="search" placeholder="🔍 بحث باسم المربي أو التاريخ..." oninput="filterRows(this.value)"><span class="muted">' + list.length + ' زيارة</span>' +
+        '<button class="btn small" style="background:' + current.color + ';margin-right:auto" onclick="refreshList()">تحديث ↻</button></div><div id="rows">';
+      list.forEach(function (r) {
+        var g = function (k) { return esc(vget(r, k)); }, bits = ['group', 'stage', 'topic', 'time'].map(g).filter(Boolean);
+        h += '<div class="vcard"><b>' + g('coach') + '</b> <span class="vbig">' + (g('avg') || '—') + ' من 4</span>' +
+          '<div class="m">📅 ' + g('visitDate') + ' • ' + g('kind') + (bits.length ? ' • ' + bits.join(' • ') : '') + '<br>زارها ' + esc(r.vals[current.fields.length + 1] || '—') +
+          ' • البيئة ' + (g('envAvg') || '—') + ' • الطلاب ' + (g('stuAvg') || '—') + ' • المربي ' + (g('coachAvg') || '—') + (g('followDate') ? '<br>⏰ متابعة ' + g('followDate') : '') + '</div>' +
+          '<button class="btn small" style="background:' + current.color + '" onclick="visitOpen(' + r.row + ')">👁️ التفاصيل</button> ' +
+          (ME.perms.add ? '<button class="btn small" onclick="showFollow(' + r.row + ')">📝 متابعة</button> <button class="btn small gray" onclick="showEdit(' + r.row + ')">✏️ تعديل</button>' : '') + '</div>';
+      });
+      $('sec-body').innerHTML = h + '</div>';
+    }
+
+    function visitOpen(row) {
+      var r = ROWMAP[row], sc = vparse(r), g = function (k) { return esc(vget(r, k)); };
+      var block = function (t, k) { return g(k) ? '<b>' + t + '</b><div class="vtext">' + g(k) + '</div>' : ''; };
+      var h = '<div class="bar"><button class="back" onclick="showList()">→ كل الزيارات</button>' + (ME.perms.add ? '<button class="btn small" onclick="showFollow(' + row + ')">📝 متابعة</button><button class="btn small gray" onclick="showEdit(' + row + ')">✏️ تعديل</button>' : '') + '</div>' +
+        '<div class="note"><b style="font-size:18px">' + g('coach') + ' — ' + g('visitDate') + '</b><span class="vbig">المتوسط العام ' + (g('avg') || '—') + ' من 4</span>' +
+        '<div style="margin-top:8px;line-height:1.9">' + [['نوع الزيارة', 'kind'], ['المجموعة / الفصل', 'group'], ['الصف / المرحلة', 'stage'], ['الموضوع / النشاط', 'topic'], ['عدد الطلاب', 'nStudents'], ['الوقت', 'time']].filter(function (x) { return g(x[1]); }).map(function (x) { return x[0] + ': ' + g(x[1]); }).join('<br>') + '</div></div>';
+      current.visit.sections.forEach(function (sec) {
+        h += '<div class="vsec" style="--c:' + sec.color + '"><h3>' + esc(sec.name) + ' <small>• المتوسط ' + (g(sec.avg) || '—') + ' من 4</small></h3>' + sec.items.map(function (it) {
+          var x = sc[it[0]] || {}, l = vscale(x.v);
+          return '<div class="vline"><span>' + esc(it[1]) + '</span><span class="pill" style="background:' + (VCOL[x.v] || '#7f8c8d') + '">' + (x.v === 'NO' ? 'N/O' : esc(x.v || '—')) + ' ' + (l ? esc(l[1]) : '') + '</span>' + (x.n ? '<small class="muted">' + esc(x.n) + '</small>' : '') + '</div>'; }).join('') + '</div>';
+      });
+      var sum = block('الملخص العام', 'summary') + block('⭐ نقاط القوة', 'strengths') + block('📈 أولويات التحسين', 'improve') + block('⚙️ خطوات التطوير والدعم', 'plan');
+      if (sum) h += '<div class="vsec" style="--c:#16a085"><h3>الملخص وخطة الدعم</h3>' + sum + '</div>';
+      $('sec-body').innerHTML = h + '<div class="note" style="margin-top:18px"><b>المتابعات والتعديلات</b>' + historyHtml(r) + '</div>';
+      window.scrollTo(0, 0);
+    }
+
     function openActivity() {
       current = null;
       $('app-content').innerHTML = '<div class="panel"><div class="bar"><button class="back" onclick="goHome()">→ الرئيسية</button><h2>🛡️ سجل النشاط</h2>' +
